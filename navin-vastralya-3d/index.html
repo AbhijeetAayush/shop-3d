@@ -2,72 +2,83 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Navin Vastralya 3D shop tour</title>
 <meta name="claude:search" content="A walkable 3D model of a clothing and saree showroom showing where every rack, counter, gaddi, sofa and display goes. Visitors take a guided tour, walk freely from the street inside with the keyboard or touch, change eye height, fly over a dollhouse view, and open a dimensioned floor plan with a fixture schedule for the architect. Looks like a lit retail interior with walnut and gold racks on a white marble floor. Also called a store layout walkthrough, retail fixture plan or virtual showroom.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mulish:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--gold:#d8b25a;--ivory:#fbf6ec;--glass:rgba(32,10,16,.86);--paper:light-dark(#fbf6ec,#1b0d11);--pink:light-dark(#2a0c14,#f6e9d8)}
+:root{color-scheme:light dark;--gold:#d8b25a;--ivory:#fbf6ec;--glass:rgba(32,10,16,.86);--paper:light-dark(#fbf6ec,#1b0d11);--pink:light-dark(#2a0c14,#f6e9d8);--tab:0px;--sheetH:0px;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html,body{margin:0;height:100%;overflow:hidden;background:#1a0f12;color:var(--ivory);font:16px/1.5 Mulish,system-ui,sans-serif}
-button,select{font:inherit;cursor:pointer}
+html,body{margin:0;height:100%;overflow:hidden;background:#1a0f12;color:var(--ivory);font:16px/1.5 Mulish,system-ui,sans-serif;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+button,select{font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
-#load{position:fixed;inset:0;display:grid;place-content:center;gap:6px;text-align:center;background:#2a0c14;z-index:50;font-family:Marcellus,serif}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;-webkit-user-select:none;user-select:none}
+#load{position:fixed;inset:0;display:grid;place-content:center;gap:6px;text-align:center;background:#2a0c14;z-index:50;font-family:Marcellus,serif;padding:16px}
 #load b{font-size:34px;font-weight:400;color:var(--gold)}#load span{font:15px Mulish,sans-serif;opacity:.8}
-#top{position:fixed;top:0;left:0;right:0;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding:10px 16px;background:linear-gradient(#2a0c14f2,#2a0c1400);z-index:5;pointer-events:none}
+#top{position:fixed;top:0;left:0;right:0;display:flex;gap:8px 12px;align-items:center;padding:calc(10px + var(--st)) calc(16px + var(--sr)) 12px calc(16px + var(--sl));background:linear-gradient(#2a0c14f2 60%,#2a0c1400);z-index:5;pointer-events:none}
 #top>*{pointer-events:auto}
-.brand{display:flex;gap:12px;align-items:center}
+.brand{display:flex;gap:12px;align-items:center;margin-right:auto}
 .mono{width:44px;height:44px;border:1.5px solid var(--gold);border-radius:50%;display:grid;place-items:center;font:20px Marcellus,serif;color:var(--gold);flex:none}
-h1{margin:0;font:400 26px/1.05 Marcellus,serif;color:var(--ivory)}
-.brand p{margin:2px 0 0;font-size:13px;opacity:.85}
-nav{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-nav button,nav select{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #d8b25a88;background:#2a0c14cc;color:var(--ivory)}
-nav select{max-width:190px;font-size:15px}
-nav button.on{background:var(--gold);color:#2a0c14;border-color:var(--gold);font-weight:800}
-#stop{position:fixed;left:16px;bottom:16px;width:min(410px,calc(100% - 32px));max-height:calc(100% - 140px);overflow:auto;background:var(--glass);backdrop-filter:blur(8px);border:1px solid #d8b25a55;border-radius:14px;padding:16px 18px;z-index:4}
+h1{margin:0;font:400 26px/1.05 Marcellus,serif;color:var(--ivory);white-space:nowrap}
+.brand p{margin:2px 0 0;font-size:13px;opacity:.85;white-space:nowrap}
+#modes,#tools{display:flex;gap:6px;align-items:center}
+#modes button,#tools button,#tools select{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #d8b25a88;background:#2a0c14cc;color:var(--ivory);white-space:nowrap;font-size:15px}
+#tools select{max-width:190px;font-size:16px}
+#modes button.on,#tools button.on{background:var(--gold);color:#2a0c14;border-color:var(--gold);font-weight:800}
+#modes svg{display:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#modes .sl{display:none}
+#stop{position:fixed;left:calc(16px + var(--sl));bottom:calc(16px + var(--tab));width:min(410px,calc(100% - 32px));max-height:calc(100% - 150px - var(--tab));overflow:auto;overscroll-behavior:contain;background:var(--glass);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid #d8b25a55;border-radius:14px;padding:16px 18px;z-index:4}
+.sh{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
 #stop .n{font-size:13px;color:var(--gold)}
 #stop h2{margin:2px 0 6px;font:400 26px/1.1 Marcellus,serif}
 #stop p{margin:0 0 8px;font-size:15px}
 #stop ul{margin:0 0 10px;padding-left:18px;font-size:14px}#stop li{margin:2px 0}
 #stop .hint{font-size:13px;opacity:.75;margin-bottom:10px}
+#more{flex:none;min-height:40px;padding:0 12px;border-radius:10px;border:1px solid #d8b25a99;background:transparent;color:inherit;font-size:13px}
+#stop.min #dots,#stop.min #sx,#stop.min #sl,#stop.min .hint{display:none}
+#stop.min h2{font-size:20px;margin-bottom:10px}
 .row{display:flex;gap:8px;flex-wrap:wrap}
 .row button,#card button,.ph button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #d8b25a99;background:transparent;color:inherit}
+#stop .row button{flex:1 1 auto}
 .row button.pri{background:var(--gold);color:#2a0c14;font-weight:800;border-color:var(--gold)}
-#dots{display:flex;gap:4px;flex-wrap:wrap;margin:4px 0 10px}
-#dots button{width:24px;height:24px;min-height:0;padding:0;border-radius:50%;border:1px solid #d8b25a99;background:transparent;color:var(--ivory);font-size:11px}
+#dots{display:flex;gap:5px;flex-wrap:wrap;margin:4px 0 10px}
+#dots button{width:28px;height:28px;min-height:0;padding:0;border-radius:50%;border:1px solid #d8b25a99;background:transparent;color:var(--ivory);font-size:12px}
 #dots button.on{background:var(--gold);color:#2a0c14}
-#help{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;background:var(--glass);padding:8px 14px;border-radius:20px;font-size:13px;z-index:3;white-space:nowrap;max-width:calc(100% - 32px);overflow:hidden;text-overflow:ellipsis}
-#side{position:fixed;right:16px;bottom:16px;display:flex;flex-direction:column;align-items:flex-end;gap:8px;z-index:4}
+#help{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + var(--tab));background:var(--glass);padding:8px 14px;border-radius:20px;font-size:13px;z-index:3;white-space:nowrap;max-width:calc(100% - 32px);overflow:hidden;text-overflow:ellipsis;transition:opacity .6s}
+#help.fade{opacity:0;pointer-events:none}
+#side{position:fixed;right:calc(16px + var(--sr));bottom:calc(16px + var(--tab));display:flex;flex-direction:column;align-items:flex-end;gap:8px;z-index:4}
 #eye{display:flex;gap:4px;background:var(--glass);padding:4px;border-radius:12px;border:1px solid #d8b25a55}
 #eye button{min-height:40px;padding:0 10px;border-radius:9px;border:0;background:transparent;color:var(--ivory);font-size:13px}
 #eye button.on{background:var(--gold);color:#2a0c14;font-weight:800}
 #mapw{position:relative}
-#mini{display:block;width:150px;height:255px;border-radius:10px;border:1px solid #d8b25a77;background:#2a0c14dd;cursor:crosshair}
+#mini{display:block;width:150px;height:255px;border-radius:10px;border:1px solid #d8b25a77;background:#2a0c14dd;cursor:crosshair;touch-action:manipulation}
 #mapw.big #mini{width:250px;height:425px}
-#mapb{position:absolute;left:6px;top:6px;min-height:32px;padding:0 10px;border-radius:8px;border:1px solid #d8b25a99;background:#2a0c14ee;color:var(--ivory);font-size:12px}
-#pad{position:fixed;right:190px;bottom:16px;display:none;grid-template:repeat(2,52px)/repeat(3,52px);gap:6px;z-index:4}
-#pad button{border-radius:12px;border:1px solid #d8b25a88;background:#2a0c14cc;color:var(--ivory);font-size:20px;touch-action:none}
-#pad [data-k=f]{grid-column:2}#pad [data-k=l]{grid-column:1;grid-row:2}#pad [data-k=b]{grid-column:2;grid-row:2}#pad [data-k=r]{grid-column:3;grid-row:2}
-@media (pointer:coarse){#pad{display:grid}}
-#labels{position:fixed;inset:0;pointer-events:none;z-index:2}
-#labels button{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;background:#2a0c14d9;color:var(--ivory);border:1px solid var(--gold);border-radius:14px;padding:3px 10px;font-size:13px;white-space:nowrap}
-#card{position:fixed;right:16px;top:84px;width:min(360px,calc(100% - 32px));background:var(--glass);backdrop-filter:blur(8px);border:1px solid #d8b25a77;border-radius:14px;padding:14px 16px;z-index:6}
+#mapb{position:absolute;left:4px;top:4px;min-height:32px;padding:0 7px;white-space:nowrap;border-radius:8px;border:1px solid #d8b25a99;background:#2a0c14ee;color:var(--ivory);font-size:12px}
+#joy{display:none;position:fixed;left:calc(18px + var(--sl));bottom:calc(var(--tab) + var(--sheetH) + 26px);width:118px;height:118px;border-radius:50%;background:radial-gradient(#2a0c1499,#2a0c14cc);border:2px solid #d8b25a99;z-index:4;touch-action:none}
+#joy i{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;background:var(--gold);box-shadow:0 2px 10px #0008;opacity:.92}
+#joy span{position:absolute;inset:auto 0 -22px;text-align:center;font-size:11px;opacity:.85}
+@media (pointer:coarse){#joy{display:block}#tools select{font-size:16px}#eye button{min-height:44px}}
+#labels{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+#labels button{position:absolute;left:0;top:0;pointer-events:auto;background:#2a0c14d9;color:var(--ivory);border:1px solid var(--gold);border-radius:14px;padding:3px 10px;font-size:13px;white-space:nowrap;will-change:transform}
+#card{position:fixed;right:calc(16px + var(--sr));top:calc(84px + var(--st));width:min(360px,calc(100% - 32px));max-height:calc(100% - 110px - var(--tab));overflow:auto;background:var(--glass);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid #d8b25a77;border-radius:14px;padding:14px 16px;z-index:7}
 #card h3{margin:0 0 4px;font:400 22px/1.15 Marcellus,serif}
 #card .tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;margin-bottom:6px;color:#fff}
 #card .sz{font-weight:800;color:var(--gold);margin:4px 0}
 #card p{margin:4px 0;font-size:14px}
-#plan{position:fixed;inset:0;z-index:8;background:var(--paper);color:var(--pink);overflow:auto;padding:76px 16px 24px}
+#plan{position:fixed;inset:0;z-index:8;background:var(--paper);color:var(--pink);overflow:auto;-webkit-overflow-scrolling:touch;padding:calc(20px + var(--st)) calc(16px + var(--sr)) calc(24px + var(--tab)) calc(16px + var(--sl))}
 .ph{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;max-width:1240px;margin:0 auto 12px}
 .ph h2{margin:0;font:400 34px/1.05 Marcellus,serif}
 .ph p{margin:4px 0 0;font-size:14px;opacity:.8;max-width:70ch}
-.ph button{border-color:currentColor}
+.ph button,.zr button{border-color:currentColor}
 .pg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;max-width:1240px;margin:0 auto}
 @media(max-width:860px){.pg{grid-template-columns:minmax(0,1fr)}}
+.zr{margin-bottom:8px;align-items:center;font-size:13px}
+.pz{overflow:auto;-webkit-overflow-scrolling:touch;border-radius:10px;max-height:80vh;touch-action:pan-x pan-y}
+#svgw{width:100%}
 #svgw svg{width:100%;height:auto;display:block}
 #svgw text{font-family:Mulish,sans-serif}
 .lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin:8px 0}
@@ -78,8 +89,52 @@ th{font-weight:800;font-size:13px}
 td b{font-weight:800}
 .code{display:inline-block;min-width:38px;padding:1px 6px;border-radius:6px;color:#fff;font-weight:800;font-size:12px;text-align:center}
 .note{font-size:13px;opacity:.75;margin-top:10px}
-@media(max-width:600px){h1{font-size:21px}.brand p{display:none}nav button,nav select{padding:0 11px;font-size:14px}nav select{max-width:130px}#stop{bottom:10px;left:10px;width:calc(100% - 20px);max-height:40%;padding:12px 14px}#stop h2{font-size:21px}#side{top:150px;bottom:auto;right:10px}#mini{width:96px;height:163px}#mapw.big #mini{width:170px;height:290px}#pad{right:auto;left:50%;transform:translateX(-50%);bottom:calc(40% + 20px)}#help{display:none}#card{top:auto;bottom:10px;right:10px;width:calc(100% - 20px)}
-table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:800}.stack td:empty{display:none}}
+/* laptops and tablets in landscape */
+@media (max-width:1240px){.brand p{display:none}h1{font-size:21px}#modes button,#tools button,#tools select{padding:0 12px}}
+@media (max-width:1060px) and (min-height:501px){.brand h1{display:none}}
+/* phones and tablets in portrait: modes become a bottom tab bar */
+@media (max-width:900px) and (min-height:501px){
+ :root{--tab:calc(64px + var(--sb))}
+ #top{z-index:9}#plan{padding-top:calc(72px + var(--st))}
+ .brand h1{display:block;font-size:20px}
+ #modes{position:fixed;left:0;right:0;bottom:0;height:var(--tab);padding:6px calc(8px + var(--sr)) calc(6px + var(--sb)) calc(8px + var(--sl));background:#2a0c14f7;border-top:1px solid #d8b25a55;gap:4px;z-index:9;justify-content:space-around}
+ #modes button{flex:1;min-height:52px;border-radius:12px;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;padding:0 4px}
+ #modes button.on{background:#d8b25a26;color:var(--gold);border:0}
+ #modes svg{display:block}#modes .ll{display:none}#modes .sl{display:inline}
+ #stop{left:calc(10px + var(--sl));right:calc(10px + var(--sr));width:auto;bottom:calc(var(--tab) + 10px);max-height:calc(64% - var(--tab));padding:12px 14px}
+ #side{top:calc(70px + var(--st));bottom:auto;right:calc(10px + var(--sr))}
+ #help{bottom:calc(var(--tab) + 10px);white-space:normal;text-align:center;width:max-content}
+ #card{top:auto;bottom:calc(var(--tab) + 10px);left:calc(10px + var(--sl));right:calc(10px + var(--sr));width:auto;max-height:55%}
+ #mini{width:120px;height:204px}#mapw.big #mini{width:200px;height:340px}
+ .ph h2{font-size:28px}
+}
+@media (max-width:600px) and (min-height:501px){
+ #top{padding-left:calc(10px + var(--sl));padding-right:calc(10px + var(--sr))}
+ .brand h1{display:none}
+ #tools{gap:5px}#tools select{max-width:118px;padding:0 10px}#tools button{padding:0 10px;font-size:13px}
+ #mini{width:96px;height:163px}#mapb{font-size:11px}#mapw.big #mini{width:170px;height:290px}
+ #eye button{padding:0 8px;font-size:12px}
+ #stop h2{font-size:21px}#stop p{font-size:14px}
+ #labels button{font-size:12px;padding:2px 8px}
+ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:800}.stack td:empty{display:none}
+ .ph h2{font-size:26px}
+}
+/* phones in landscape: one compact top row */
+@media (max-height:500px){
+ #top{padding-top:calc(6px + var(--st));padding-bottom:8px}
+ .brand h1,.brand p{display:none}.mono{width:38px;height:38px;font-size:17px}
+ #modes button,#tools button,#tools select{min-height:40px;padding:0 11px;font-size:14px}
+ #modes .ll{display:none}#modes .sl{display:inline}#tools select{max-width:130px}
+ #stop{width:min(340px,46%);max-height:calc(100% - 66px - var(--st));bottom:8px;left:calc(8px + var(--sl));padding:10px 12px}
+ #stop h2{font-size:19px}#stop p{font-size:14px}
+ #side{top:calc(58px + var(--st));bottom:auto;right:calc(8px + var(--sr));flex-direction:row-reverse;align-items:flex-start}
+ #eye{flex-direction:column}#eye button{min-height:36px}
+ #mini{width:84px;height:143px}#mapb{font-size:11px}#mapw.big #mini{width:130px;height:221px}
+ #joy{left:auto;right:calc(18px + var(--sr));bottom:14px;width:104px;height:104px}
+ #help{display:none}
+ #card{top:calc(56px + var(--st));max-height:calc(100% - 66px)}
+ #labels button{font-size:12px;padding:2px 8px}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -90,36 +145,37 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <div id="labels"></div>
 <header id="top">
   <div class="brand"><span class="mono">NV</span><div><h1>Navin Vastralya</h1><p>Rack and fixture layout, 3D walkthrough for the architect</p></div></div>
-  <nav id="modes">
-    <button data-m="tour" class="on">Guided tour</button>
-    <button data-m="walk">Walk freely</button>
-    <button data-m="doll">Dollhouse</button>
-    <button data-m="plan">Plan and schedule</button>
+  <nav id="modes" aria-label="View">
+    <button data-m="tour" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span class="ll">Guided tour</span><span class="sl">Tour</span></button>
+    <button data-m="walk"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13" cy="4.5" r="2"/><path d="M10 21l2-6-3-3 1-4 4 3 3 1M9 12l-3 2"/></svg><span class="ll">Walk freely</span><span class="sl">Walk</span></button>
+    <button data-m="doll"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6v10H3z"/><path d="M9 20v-6h6v6"/></svg><span class="ll">Dollhouse</span><span class="sl">Dollhouse</span></button>
+    <button data-m="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 12h8v9M11 3v5M15 12h6"/></svg><span class="ll">Plan and schedule</span><span class="sl">Plan</span></button>
+  </nav>
+  <div id="tools">
     <select id="goto" aria-label="Go to a part of the shop"><option value="">Go to…</option></select>
     <button id="lbl" aria-pressed="true">Labels</button>
     <button id="hq" aria-pressed="true">Shadows</button>
-  </nav>
+  </div>
 </header>
 <aside id="stop">
-  <div class="n" id="sn">Stop 1</div>
-  <h2 id="st">Welcome</h2>
+  <div class="sh"><div><div class="n" id="sn">Stop 1</div><h2 id="st">Welcome</h2></div><button id="more" aria-expanded="true" aria-controls="stop">Hide details</button></div>
   <div id="dots"></div>
   <p id="sx"></p>
   <ul id="sl"></ul>
-  <div class="hint">From any stop you can drag to look around, scroll or use W A S D to walk on, or click the floor to go there.</div>
+  <div class="hint" id="hint">From any stop you can drag to look around, scroll or use W A S D to walk on, or click the floor to go there.</div>
   <div class="row"><button id="prev">Previous</button><button id="play">Play tour</button><button id="next" class="pri">Next stop</button></div>
 </aside>
 <div id="help">Drag to look around · W A S D or arrow keys to walk · scroll to move forward · click the floor to walk there · click any rack for its spec</div>
 <div id="side">
   <div id="eye" role="group" aria-label="Eye height"><button data-e="4.1">Seated</button><button data-e="5.3" class="on">Standing</button><button data-e="9.2">High</button></div>
-  <div id="mapw"><canvas id="mini" title="Click to jump to a spot"></canvas><button id="mapb">Bigger map</button></div>
+  <div id="mapw"><canvas id="mini" title="Tap to jump to a spot"></canvas><button id="mapb">Bigger map</button></div>
 </div>
-<div id="pad"><button data-k="f" aria-label="Walk forward">↑</button><button data-k="l" aria-label="Step left">←</button><button data-k="b" aria-label="Walk back">↓</button><button data-k="r" aria-label="Step right">→</button></div>
+<div id="joy" aria-label="Walk joystick: drag to move"><i></i><span>Walk</span></div>
 <div id="card" hidden><span class="tag" id="ct"></span><h3 id="cn"></h3><div class="sz" id="cs"></div><p id="cp"></p><p id="cl" style="opacity:.75"></p><button id="cx">Close</button></div>
 <section id="plan" hidden>
   <div class="ph"><div><h2>Floor plan and fixture schedule</h2><p>Front entrance at the bottom. Dimensions in feet and inches. The left side is 26'0" wide as measured; the right side width, the depth and the trial-room size are estimated from photos, so the architect must site-measure before fabrication.</p></div>
   <div class="row"><button id="copy">Copy schedule</button><button id="closeplan">Back to 3D</button></div></div>
-  <div class="pg"><div><div id="svgw"></div><div class="lg" id="legend"></div></div><div><div id="sched"></div><p class="note" id="copied"></p></div></div>
+  <div class="pg"><div><div class="row zr"><button id="zo">Zoom out</button><button id="zi">Zoom in</button><span id="zl">100%</span></div><div class="pz"><div id="svgw"></div></div><div class="lg" id="legend"></div></div><div><div id="sched"></div><p class="note" id="copied"></p></div></div>
 </section>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
@@ -142,7 +198,7 @@ let HQ=!coarse;try{const v=localStorage.getItem('nv-hq');if(v!==null)HQ=v==='1'}
 /* ===== Renderer ===== */
 const canvas=$('c');
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setPixelRatio(Math.min(devicePixelRatio,coarse?1.75:2));
 renderer.setSize(innerWidth,innerHeight);
 renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.05;
 renderer.shadowMap.enabled=HQ; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -152,7 +208,7 @@ const pmrem=new THREE.PMREMGenerator(renderer);
 scene.environment=pmrem.fromScene(new RoomEnvironment(),0.04).texture;
 scene.add(new THREE.HemisphereLight('#fffaf0','#b9a78c',.85));
 const sun=new THREE.DirectionalLight('#fff4e0',1.5); sun.position.set(W/2-8,46,-D/2+16); sun.target.position.set(W/2,0,-D/2); scene.add(sun,sun.target);
-sun.castShadow=HQ; Object.assign(sun.shadow.camera,{left:-48,right:48,top:48,bottom:-48,near:5,far:130}); sun.shadow.mapSize.set(4096,4096); sun.shadow.bias=-.0004; sun.shadow.normalBias=.035; sun.shadow.radius=3;
+sun.castShadow=HQ; Object.assign(sun.shadow.camera,{left:-48,right:48,top:48,bottom:-48,near:5,far:130}); sun.shadow.mapSize.set(coarse?2048:4096,coarse?2048:4096); sun.shadow.bias=-.0004; sun.shadow.normalBias=.035; sun.shadow.radius=3;
 const ceilG=new THREE.Group(), cutG=new THREE.Group(); scene.add(ceilG,cutG);
 
 /* ===== Random + palettes ===== */
@@ -391,7 +447,7 @@ box('cdark',BX+2.7,H-.03,D/2,.5,.05,D-4);
 for(let z=6;z<=68;z+=5)for(const x of[33,40])put('clight','cylY',x,H-.02,z,.6,.03,.6);
 
 /* ===== Left wall: men's, pillars with mirrors, brand wall ===== */
-function mirrorAt(x,y,z,w,h,rot){const m=new Reflector(new THREE.PlaneGeometry(w,h),{clipBias:.003,textureWidth:Math.round(w*180),textureHeight:Math.round(h*180),color:0xc8c8c8});m.position.set(x,y,-z);m.rotation.y=rot;scene.add(m);return m}
+function mirrorAt(x,y,z,w,h,rot){const m=new Reflector(new THREE.PlaneGeometry(w,h),{clipBias:.003,textureWidth:Math.round(w*(coarse?100:180)),textureHeight:Math.round(h*(coarse?100:180)),color:0xc8c8c8});m.position.set(x,y,-z);m.rotation.y=rot;scene.add(m);return m}
 const PIL=[19,37,55];
 for(const z of PIL){box('wall',.5,H/2,z,1,H,1.5);box('wood',1.5,4,z,1,8,1.5);box('gold',2.01,4,z,.02,8,1.5);
  box('gold',2.03,4.2,z,.02,6.65,1.4);mirrorAt(2.05,4.2,z,1.25,6.5,Math.PI/2);box('led',2.1,7.75,z,.1,.04,1.2);box('wood',1,8.6,z,2,1.2,1.5);reg('PM',[0,z-.75,2,z+.75],8,'men')}
@@ -541,14 +597,15 @@ dots.onclick=e=>{const b=e.target.closest('button');if(b){stopPlay();showStop(+b
 $('next').onclick=()=>{stopPlay();showStop(cur+1)};$('prev').onclick=()=>{stopPlay();showStop(cur-1)};
 let playT=null;function stopPlay(){clearInterval(playT);playT=null;$('play').textContent='Play tour'}
 $('play').onclick=()=>{if(playT)return stopPlay();$('play').textContent='Pause';showStop(cur+1);playT=setInterval(()=>{cur===STOPS.length-1?stopPlay():showStop(cur+1)},8000)};
-const doll={pos:new THREE.Vector3(W/2+6,62,24),tgt:new THREE.Vector3(W/2,0,-DT/2)};
+const doll={pos:null,tgt:new THREE.Vector3(W/2,0,-DT/2)};
+function dollHome(){const a=innerWidth/innerHeight,hf=2*Math.atan(Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*a),need=Math.max(70,36/Math.tan(hf/2),(46/Math.tan(THREE.MathUtils.degToRad(camera.fov/2)))*.9),dir=new THREE.Vector3(.06,.86,.5).normalize();return doll.tgt.clone().addScaledVector(dir,need)}
 function setMode(m,fromStop){if(m==='plan'){openPlan();return}
  if(mode==='doll'&&m!=='doll'){doll.pos.copy(camera.position);doll.tgt.copy(controls.target)}
  mode=m;document.querySelectorAll('#modes [data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
- $('stop').hidden=m!=='tour';$('help').hidden=m==='tour';$('side').hidden=m==='doll';
+ $('stop').hidden=m!=='tour';$('help').hidden=m==='tour';$('side').hidden=m==='doll';$('joy').hidden=m==='doll';
  ceilG.visible=cutG.visible=m!=='doll';controls.enabled=m==='doll';
- $('help').textContent=m==='doll'?'Drag to orbit · scroll or pinch to zoom toward the pointer · double-click to centre · click the floor to walk from that spot':'Drag to look around · W A S D or arrow keys to walk · scroll to move forward · click the floor to walk there · click any rack for its spec';
- if(m==='doll'){tween=null;camera.position.copy(doll.pos);controls.target.copy(doll.tgt);controls.update()}else applyCam();
+ $('help').textContent=m==='doll'?(coarse?'Drag to orbit · pinch to zoom · two fingers to pan · tap the floor to walk from there':'Drag to orbit · scroll or pinch to zoom toward the pointer · double-click to centre · click the floor to walk from that spot'):(coarse?'Drag to look · joystick to walk · pinch to step forward · tap the floor to go there · tap a rack for its spec':'Drag to look around · W A S D or arrow keys to walk · scroll to move forward · click the floor to walk there · click any rack for its spec');flashHelp();
+ if(m==='doll'){tween=null;camera.position.copy(doll.pos||dollHome());controls.target.copy(doll.tgt);controls.update()}else applyCam();
  if(m==='tour'&&!fromStop)showStop(cur);if(m!=='tour')stopPlay()}
 document.querySelectorAll('#modes [data-m]').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
 let showLbl=true;$('lbl').onclick=()=>{showLbl=!showLbl;$('lbl').setAttribute('aria-pressed',showLbl);$('lbl').classList.toggle('on',showLbl)};$('lbl').classList.add('on');
@@ -573,13 +630,22 @@ function tryMove(dx,dz){const free=blocked(S.x,S.z);if(free||!blocked(S.x+dx,S.z
 
 /* ===== Input ===== */
 const keys={};addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('#plan,select'))return;keys[e.key.toLowerCase()]=1;if(e.key==='Escape'){$('card').hidden=true;if(!$('plan').hidden)closePlan()}});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=0);addEventListener('blur',()=>{for(const k in keys)keys[k]=0});
-const padK={};document.querySelectorAll('#pad button').forEach(b=>{const on=v=>e=>{e.preventDefault();padK[b.dataset.k]=v};b.addEventListener('pointerdown',on(1));for(const ev of['pointerup','pointerleave','pointercancel'])b.addEventListener(ev,on(0))});
+const J={f:0,r:0,id:null},joy=$('joy'),knob=joy.firstElementChild;
+function jm(e){const r=joy.getBoundingClientRect(),R=r.width/2;let dx=(e.clientX-r.left-R)/R,dy=(e.clientY-r.top-R)/R;const m=Math.hypot(dx,dy);if(m>1){dx/=m;dy/=m}J.f=-dy;J.r=dx;knob.style.transform=`translate(${dx*R*.62}px,${dy*R*.62}px)`}
+joy.addEventListener('pointerdown',e=>{e.preventDefault();J.id=e.pointerId;joy.setPointerCapture(e.pointerId);tween=null;if(playT)stopPlay();jm(e)});
+joy.addEventListener('pointermove',e=>{if(e.pointerId===J.id)jm(e)});
+for(const ev of['pointerup','pointercancel','lostpointercapture'])joy.addEventListener(ev,e=>{if(e.pointerId!==J.id)return;J.f=J.r=0;J.id=null;knob.style.transform=''});
+let helpT=null;function flashHelp(){const h=$('help');h.classList.remove('fade');clearTimeout(helpT);if(coarse||innerWidth<700)helpT=setTimeout(()=>h.classList.add('fade'),7000)}
+const ptrs=new Map();let pinch0=0;const pd=()=>{const[a,b]=[...ptrs.values()];return Math.hypot(a.x-b.x,a.y-b.y)};
 let drag=null;const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
 const pickAt=e=>{ndc.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(ndc,camera);return{fh:ray.intersectObjects(floors)[0],hh:ray.intersectObjects(hits)[0]}};
-canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,moved:false};if(mode!=='doll')canvas.setPointerCapture(e.pointerId)});
-canvas.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>5)drag.moved=true;
- if(mode!=='doll'&&drag.moved){tween=null;S.yaw+=dx*.0045;S.pitch=Math.max(-1.3,Math.min(1.3,S.pitch+dy*.0035));if(playT)stopPlay()}});
-canvas.addEventListener('pointerup',e=>{const d=drag;drag=null;if(!d||d.moved)return;const{fh,hh}=pickAt(e);
+canvas.addEventListener('pointerdown',e=>{ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});if(mode!=='doll')canvas.setPointerCapture(e.pointerId);if(ptrs.size>1){drag=null;pinch0=ptrs.size===2?pd():0;return}drag={x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,moved:false,t:e.pointerType}});
+const endPtr=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch0=0};canvas.addEventListener('pointercancel',e=>{endPtr(e);drag=null});
+canvas.addEventListener('pointermove',e=>{if(ptrs.has(e.pointerId))ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(ptrs.size===2&&pinch0&&mode!=='doll'){const d=pd(),s=(d-pinch0)*.045;pinch0=d;tween=null;if(playT)stopPlay();tryMove(Math.sin(S.yaw)*s,Math.cos(S.yaw)*s);return}
+ if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>(drag.t==='touch'?9:5))drag.moved=true;
+ if(mode!=='doll'&&drag.moved){tween=null;const k=drag.t==='touch'?-1.3:1;S.yaw+=dx*.0045*k;S.pitch=Math.max(-1.3,Math.min(1.3,S.pitch+dy*.0035*k));if(playT)stopPlay()}});
+canvas.addEventListener('pointerup',e=>{endPtr(e);const d=drag;drag=null;if(!d||d.moved||ptrs.size)return;const{fh,hh}=pickAt(e);
  if(hh&&(!fh||hh.distance<fh.distance+.01)){showCard(hh.object.userData);return}
  if(fh){const x=fh.point.x,z=-fh.point.z;if(!inReg(x,z))return;if(mode==='doll'){S.x=x;S.z=z;S.yaw=Math.atan2(W/2-x,D/2-z);S.pitch=-.05;S.eye=S.eyeT=eyePref=5.3;setEyeBtn(5.3);setMode('walk')}else{moveTo({x,z,yaw:Math.atan2(x-S.x,z-S.z),pitch:-.08,eye:eyePref},Math.min(2.5,.4+Math.hypot(x-S.x,z-S.z)/9))}}});
 canvas.addEventListener('dblclick',e=>{if(mode!=='doll')return;const{fh}=pickAt(e);if(fh)controls.target.copy(fh.point)});
@@ -625,18 +691,32 @@ $('copy').onclick=async()=>{const txt=['Code\tFixture\tQty\tSize\tZones\tNotes',
 addEventListener('claude:export',e=>e.detail.setRows('#sched table',schedule().map(r=>({Code:r.k,Fixture:r.n,Qty:String(r.q),Size:r.s,Zones:r.z,Notes:r.p}))));
 
 /* ===== Loop ===== */
-addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();mbg=null});
+function fitCam(){const a=innerWidth/innerHeight;camera.aspect=a;camera.fov=a>=1.25?66:Math.min(92,Math.max(66,THREE.MathUtils.radToDeg(2*Math.atan(Math.tan(THREE.MathUtils.degToRad(35))/a))));camera.updateProjectionMatrix()}
+function onResize(){renderer.setSize(innerWidth,innerHeight);fitCam();mbg=null}
+addEventListener('resize',onResize);addEventListener('orientationchange',()=>setTimeout(onResize,250));fitCam();
+new ResizeObserver(()=>document.documentElement.style.setProperty('--sheetH',($('stop').hidden?0:$('stop').offsetHeight)+'px')).observe($('stop'));
+const smallScreen=()=>innerWidth<700||innerHeight<=500;
+function setMin(v){$('stop').classList.toggle('min',v);$('more').textContent=v?'Details':'Hide details';$('more').setAttribute('aria-expanded',!v)}
+$('more').onclick=()=>setMin(!$('stop').classList.contains('min'));setMin(smallScreen());
+if(coarse)$('hint').textContent='From any stop you can drag to look around, use the joystick or pinch to walk on, or tap the floor to go there.';
+let pz=1;const setZ=v=>{pz=Math.max(1,Math.min(4,v));$('svgw').style.width=pz*100+'%';$('zl').textContent=Math.round(pz*100)+'%'};$('zi').onclick=()=>setZ(pz*1.5);$('zo').onclick=()=>setZ(pz/1.5);
 const clock=new THREE.Clock(),v3=new THREE.Vector3();
 function frame(){requestAnimationFrame(frame);const dt=Math.min(clock.getDelta(),.05);if(!$('plan').hidden)return;
  if(mode==='doll')controls.update();else{
   if(tween){tween.t+=dt/tween.dur;const k=tween.t>=1?1:.5-Math.cos(Math.PI*tween.t)/2;for(const p of['x','z','yaw','pitch','eye'])S[p]=tween.a[p]+(tween.b[p]-tween.a[p])*k;if(tween.t>=1)tween=null}
-  else{const f=(keys.w||keys.arrowup||padK.f?1:0)-(keys.s||keys.arrowdown||padK.b?1:0),r=(keys.d||padK.r?1:0)-(keys.a||padK.l?1:0),turn=(keys.arrowright?1:0)-(keys.arrowleft?1:0);
-   S.yaw+=turn*dt*1.6;if(f||r){const sp=(keys.shift?14:7)*dt;tryMove((Math.sin(S.yaw)*f+Math.cos(S.yaw)*r)*sp,(Math.cos(S.yaw)*f-Math.sin(S.yaw)*r)*sp);if(playT)stopPlay()}
+  else{const f=Math.max(-1,Math.min(1,(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0)+J.f)),r=Math.max(-1,Math.min(1,(keys.d?1:0)-(keys.a?1:0)+J.r)),turn=(keys.arrowright?1:0)-(keys.arrowleft?1:0);
+   S.yaw+=turn*dt*1.6;if(Math.abs(f)>.05||Math.abs(r)>.05){const sp=(keys.shift?14:7)*dt;tryMove((Math.sin(S.yaw)*f+Math.cos(S.yaw)*r)*sp,(Math.cos(S.yaw)*f-Math.sin(S.yaw)*r)*sp);if(playT)stopPlay()}
    S.eye+=(S.eyeT-S.eye)*Math.min(1,dt*4)}
   applyCam();drawMini()}
  renderer.render(scene,camera);
- for(let i=0;i<lblEls.length;i++){const el=lblEls[i],p=LABELS[i][1];v3.set(p[0],p[1],-p[2]);const dist=camera.position.distanceTo(v3);v3.project(camera);
-  const vis=showLbl&&v3.z<1&&Math.abs(v3.x)<1.05&&Math.abs(v3.y)<1.05&&(mode==='doll'||dist<34);el.style.display=vis?'':'none';if(vis){el.style.left=(v3.x+1)/2*innerWidth+'px';el.style.top=(1-v3.y)/2*innerHeight+'px'}}}
+ placeLabels()}
+const lblW=LABELS.map(l=>l[0].length*(innerWidth<600||innerHeight<=500?6.6:7.2)+24);
+function placeLabels(){const cand=[],lim=innerWidth<600?24:34,fh=innerWidth<600||innerHeight<=500?22:26;
+ for(let i=0;i<lblEls.length;i++){const p=LABELS[i][1];v3.set(p[0],p[1],-p[2]);const dist=camera.position.distanceTo(v3);v3.project(camera);
+  if(showLbl&&v3.z<1&&Math.abs(v3.x)<1&&Math.abs(v3.y)<1&&(mode==='doll'||dist<lim))cand.push([dist,i,(v3.x+1)/2*innerWidth,(1-v3.y)/2*innerHeight])}
+ cand.sort((a,b)=>a[0]-b[0]);const placed=[],on=new Set(),topY=$('top').offsetHeight;
+ for(const[,i,x,y]of cand){const w=lblW[i],cx=Math.max(w/2+4,Math.min(innerWidth-w/2-4,x)),r=[cx-w/2,y-fh/2,cx+w/2,y+fh/2];if(r[1]<topY||placed.some(q=>r[0]<q[2]+4&&r[2]>q[0]-4&&r[1]<q[3]+3&&r[3]>q[1]-3))continue;placed.push(r);on.add(i);lblEls[i].style.transform=`translate(${r[0]|0}px,${r[1]|0}px)`}
+ lblEls.forEach((el,i)=>{const v=on.has(i);if(el._v!==v){el.style.display=v?'':'none';el._v=v}})}
 const hs=()=>{const m=/^#stop-(\d+)$/.exec(location.hash);return m?Math.min(STOPS.length,Math.max(1,+m[1]))-1:2};
 const st0=STOPS[hs()];setMode('tour');showStop(hs());if(!st0.doll){Object.assign(S,look(st0.p,st0.l,st0.e||5.3));S.eyeT=S.eye;tween=null}
 addEventListener('hashchange',()=>{stopPlay();showStop(hs())});
