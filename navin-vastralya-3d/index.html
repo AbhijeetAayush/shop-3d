@@ -4,17 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Navin Vastralya 3D shop tour</title>
-<meta name="claude:search" content="A walkable 3D model of a clothing and saree showroom showing where every rack, counter, gaddi and display goes. Visitors take a guided tour, walk freely with the keyboard or touch, fly over a dollhouse view, and open a dimensioned floor plan with a fixture schedule for the architect. Looks like a lit retail interior with walnut and gold racks on a white marble floor. Also called a store layout walkthrough, retail fixture plan or virtual showroom.">
+<meta name="claude:search" content="A walkable 3D model of a clothing and saree showroom showing where every rack, counter, gaddi, sofa and display goes. Visitors take a guided tour, walk freely from the street inside with the keyboard or touch, change eye height, fly over a dollhouse view, and open a dimensioned floor plan with a fixture schedule for the architect. Looks like a lit retail interior with walnut and gold racks on a white marble floor. Also called a store layout walkthrough, retail fixture plan or virtual showroom.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mulish:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--mar:#6b1426;--gold:#d8b25a;--ivory:#fbf6ec;--glass:rgba(32,10,16,.86);--paper:light-dark(#fbf6ec,#1b0d11);--pink:light-dark(#2a0c14,#f6e9d8)}
+:root{color-scheme:light dark;--gold:#d8b25a;--ivory:#fbf6ec;--glass:rgba(32,10,16,.86);--paper:light-dark(#fbf6ec,#1b0d11);--pink:light-dark(#2a0c14,#f6e9d8)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html,body{margin:0;height:100%;overflow:hidden;background:#1a0f12;color:var(--ivory);font:16px/1.5 Mulish,system-ui,sans-serif}
-button{font:inherit;cursor:pointer}
-button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button,select{font:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 #c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
 #load{position:fixed;inset:0;display:grid;place-content:center;gap:6px;text-align:center;background:#2a0c14;z-index:50;font-family:Marcellus,serif}
 #load b{font-size:34px;font-weight:400;color:var(--gold)}#load span{font:15px Mulish,sans-serif;opacity:.8}
@@ -24,23 +25,32 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .mono{width:44px;height:44px;border:1.5px solid var(--gold);border-radius:50%;display:grid;place-items:center;font:20px Marcellus,serif;color:var(--gold);flex:none}
 h1{margin:0;font:400 26px/1.05 Marcellus,serif;color:var(--ivory)}
 .brand p{margin:2px 0 0;font-size:13px;opacity:.85}
-nav{display:flex;flex-wrap:wrap;gap:6px}
-nav button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #d8b25a88;background:#2a0c14cc;color:var(--ivory)}
+nav{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+nav button,nav select{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #d8b25a88;background:#2a0c14cc;color:var(--ivory)}
+nav select{max-width:190px;font-size:15px}
 nav button.on{background:var(--gold);color:#2a0c14;border-color:var(--gold);font-weight:800}
 #stop{position:fixed;left:16px;bottom:16px;width:min(410px,calc(100% - 32px));max-height:calc(100% - 140px);overflow:auto;background:var(--glass);backdrop-filter:blur(8px);border:1px solid #d8b25a55;border-radius:14px;padding:16px 18px;z-index:4}
 #stop .n{font-size:13px;color:var(--gold)}
 #stop h2{margin:2px 0 6px;font:400 26px/1.1 Marcellus,serif}
 #stop p{margin:0 0 8px;font-size:15px}
 #stop ul{margin:0 0 10px;padding-left:18px;font-size:14px}#stop li{margin:2px 0}
+#stop .hint{font-size:13px;opacity:.75;margin-bottom:10px}
 .row{display:flex;gap:8px;flex-wrap:wrap}
 .row button,#card button,.ph button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #d8b25a99;background:transparent;color:inherit}
 .row button.pri{background:var(--gold);color:#2a0c14;font-weight:800;border-color:var(--gold)}
 #dots{display:flex;gap:4px;flex-wrap:wrap;margin:4px 0 10px}
-#dots button{width:22px;height:22px;min-height:0;padding:0;border-radius:50%;border:1px solid #d8b25a99;background:transparent;color:var(--ivory);font-size:11px}
+#dots button{width:24px;height:24px;min-height:0;padding:0;border-radius:50%;border:1px solid #d8b25a99;background:transparent;color:var(--ivory);font-size:11px}
 #dots button.on{background:var(--gold);color:#2a0c14}
 #help{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;background:var(--glass);padding:8px 14px;border-radius:20px;font-size:13px;z-index:3;white-space:nowrap;max-width:calc(100% - 32px);overflow:hidden;text-overflow:ellipsis}
-#mini{position:fixed;right:16px;bottom:16px;width:150px;height:245px;border-radius:10px;border:1px solid #d8b25a77;background:#2a0c14dd;z-index:4;cursor:crosshair}
-#pad{position:fixed;right:178px;bottom:16px;display:none;grid-template:repeat(2,52px)/repeat(3,52px);gap:6px;z-index:4}
+#side{position:fixed;right:16px;bottom:16px;display:flex;flex-direction:column;align-items:flex-end;gap:8px;z-index:4}
+#eye{display:flex;gap:4px;background:var(--glass);padding:4px;border-radius:12px;border:1px solid #d8b25a55}
+#eye button{min-height:40px;padding:0 10px;border-radius:9px;border:0;background:transparent;color:var(--ivory);font-size:13px}
+#eye button.on{background:var(--gold);color:#2a0c14;font-weight:800}
+#mapw{position:relative}
+#mini{display:block;width:150px;height:255px;border-radius:10px;border:1px solid #d8b25a77;background:#2a0c14dd;cursor:crosshair}
+#mapw.big #mini{width:250px;height:425px}
+#mapb{position:absolute;left:6px;top:6px;min-height:32px;padding:0 10px;border-radius:8px;border:1px solid #d8b25a99;background:#2a0c14ee;color:var(--ivory);font-size:12px}
+#pad{position:fixed;right:190px;bottom:16px;display:none;grid-template:repeat(2,52px)/repeat(3,52px);gap:6px;z-index:4}
 #pad button{border-radius:12px;border:1px solid #d8b25a88;background:#2a0c14cc;color:var(--ivory);font-size:20px;touch-action:none}
 #pad [data-k=f]{grid-column:2}#pad [data-k=l]{grid-column:1;grid-row:2}#pad [data-k=b]{grid-column:2;grid-row:2}#pad [data-k=r]{grid-column:3;grid-row:2}
 @media (pointer:coarse){#pad{display:grid}}
@@ -54,7 +64,7 @@ nav button.on{background:var(--gold);color:#2a0c14;border-color:var(--gold);font
 #plan{position:fixed;inset:0;z-index:8;background:var(--paper);color:var(--pink);overflow:auto;padding:76px 16px 24px}
 .ph{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;max-width:1240px;margin:0 auto 12px}
 .ph h2{margin:0;font:400 34px/1.05 Marcellus,serif}
-.ph p{margin:4px 0 0;font-size:14px;opacity:.8}
+.ph p{margin:4px 0 0;font-size:14px;opacity:.8;max-width:70ch}
 .ph button{border-color:currentColor}
 .pg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;max-width:1240px;margin:0 auto}
 @media(max-width:860px){.pg{grid-template-columns:minmax(0,1fr)}}
@@ -68,7 +78,7 @@ th{font-weight:800;font-size:13px}
 td b{font-weight:800}
 .code{display:inline-block;min-width:38px;padding:1px 6px;border-radius:6px;color:#fff;font-weight:800;font-size:12px;text-align:center}
 .note{font-size:13px;opacity:.75;margin-top:10px}
-@media(max-width:600px){h1{font-size:21px}.brand p{display:none}nav button{padding:0 12px;font-size:14px}#stop{bottom:10px;left:10px;width:calc(100% - 20px);max-height:42%;padding:12px 14px}#stop h2{font-size:21px}#mini{width:96px;height:157px;top:120px;bottom:auto;right:10px}#pad{right:auto;left:50%;transform:translateX(-50%);bottom:calc(42% + 20px)}#help{display:none}#card{top:auto;bottom:10px;right:10px;width:calc(100% - 20px)}
+@media(max-width:600px){h1{font-size:21px}.brand p{display:none}nav button,nav select{padding:0 11px;font-size:14px}nav select{max-width:130px}#stop{bottom:10px;left:10px;width:calc(100% - 20px);max-height:40%;padding:12px 14px}#stop h2{font-size:21px}#side{top:150px;bottom:auto;right:10px}#mini{width:96px;height:163px}#mapw.big #mini{width:170px;height:290px}#pad{right:auto;left:50%;transform:translateX(-50%);bottom:calc(40% + 20px)}#help{display:none}#card{top:auto;bottom:10px;right:10px;width:calc(100% - 20px)}
 table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:800}.stack td:empty{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -85,7 +95,9 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
     <button data-m="walk">Walk freely</button>
     <button data-m="doll">Dollhouse</button>
     <button data-m="plan">Plan and schedule</button>
+    <select id="goto" aria-label="Go to a part of the shop"><option value="">Go to…</option></select>
     <button id="lbl" aria-pressed="true">Labels</button>
+    <button id="hq" aria-pressed="true">Shadows</button>
   </nav>
 </header>
 <aside id="stop">
@@ -94,14 +106,18 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
   <div id="dots"></div>
   <p id="sx"></p>
   <ul id="sl"></ul>
+  <div class="hint">From any stop you can drag to look around, scroll or use W A S D to walk on, or click the floor to go there.</div>
   <div class="row"><button id="prev">Previous</button><button id="play">Play tour</button><button id="next" class="pri">Next stop</button></div>
 </aside>
-<div id="help">Drag to look around · W A S D or arrow keys to walk · click the floor to walk there · click any rack for its size and spec</div>
-<canvas id="mini" title="Click to jump to a spot"></canvas>
+<div id="help">Drag to look around · W A S D or arrow keys to walk · scroll to move forward · click the floor to walk there · click any rack for its spec</div>
+<div id="side">
+  <div id="eye" role="group" aria-label="Eye height"><button data-e="4.1">Seated</button><button data-e="5.3" class="on">Standing</button><button data-e="9.2">High</button></div>
+  <div id="mapw"><canvas id="mini" title="Click to jump to a spot"></canvas><button id="mapb">Bigger map</button></div>
+</div>
 <div id="pad"><button data-k="f" aria-label="Walk forward">↑</button><button data-k="l" aria-label="Step left">←</button><button data-k="b" aria-label="Walk back">↓</button><button data-k="r" aria-label="Step right">→</button></div>
 <div id="card" hidden><span class="tag" id="ct"></span><h3 id="cn"></h3><div class="sz" id="cs"></div><p id="cp"></p><p id="cl" style="opacity:.75"></p><button id="cx">Close</button></div>
 <section id="plan" hidden>
-  <div class="ph"><div><h2>Floor plan and fixture schedule</h2><p>Front entrance at the bottom. All dimensions in feet and inches; the shell size is estimated from photos, so the architect must site-measure before fabrication.</p></div>
+  <div class="ph"><div><h2>Floor plan and fixture schedule</h2><p>Front entrance at the bottom. Dimensions in feet and inches. The left side is 26'0" wide as measured; the right side width, the depth and the trial-room size are estimated from photos, so the architect must site-measure before fabrication.</p></div>
   <div class="row"><button id="copy">Copy schedule</button><button id="closeplan">Back to 3D</button></div></div>
   <div class="pg"><div><div id="svgw"></div><div class="lg" id="legend"></div></div><div><div id="sched"></div><p class="note" id="copied"></p></div></div>
 </section>
@@ -111,12 +127,17 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {Reflector} from 'three/addons/objects/Reflector.js';
 
 const $=id=>document.getElementById(id);
 try{await Promise.race([Promise.all([document.fonts.load('120px Marcellus'),document.fonts.load('800 56px Mulish')]),new Promise(r=>setTimeout(r,2500))])}catch(e){}
 
-/* ===== Shell (feet). Design coords: x from left wall, z from entrance toward back. Edit here after site measurement. ===== */
-const W=44, D=72, H=10.5, BX=27, P0=26, P1=44, BRAND='NAVIN VASTRALYA';
+/* ===== Shell (feet). Design coords: x from left wall, z from the front glass toward the back. Edit after site measurement. =====
+   Left side 0..26 (measured 26 ft), partition wall 26..27 runs from the pillar (P0) to the back wall, right side 27..44.
+   Behind the right side's back wall, through the existing gate, a small back room holds the trial rooms (z 72..79). */
+const W=44, D=72, H=10.5, BX=26.5, P0=24, AD=7, DT=D+AD, GX0=40, GX1=43.5, BRAND='NAVIN VASTRALYA';
+const coarse=matchMedia('(pointer:coarse)').matches;
+let HQ=!coarse;try{const v=localStorage.getItem('nv-hq');if(v!==null)HQ=v==='1'}catch(e){}
 
 /* ===== Renderer ===== */
 const canvas=$('c');
@@ -124,12 +145,14 @@ const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.setSize(innerWidth,innerHeight);
 renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.05;
-const scene=new THREE.Scene(); scene.background=new THREE.Color('#20130f');
+renderer.shadowMap.enabled=HQ; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+const scene=new THREE.Scene(); scene.background=new THREE.Color('#d9d3c8');
 const camera=new THREE.PerspectiveCamera(66,innerWidth/innerHeight,0.1,400);
 const pmrem=new THREE.PMREMGenerator(renderer);
 scene.environment=pmrem.fromScene(new RoomEnvironment(),0.04).texture;
-scene.add(new THREE.HemisphereLight('#fffaf0','#b9a78c',1.1));
-const sun=new THREE.DirectionalLight('#fff4e0',0.9); sun.position.set(10,40,-20); scene.add(sun);
+scene.add(new THREE.HemisphereLight('#fffaf0','#b9a78c',.85));
+const sun=new THREE.DirectionalLight('#fff4e0',1.5); sun.position.set(W/2-8,46,-D/2+16); sun.target.position.set(W/2,0,-D/2); scene.add(sun,sun.target);
+sun.castShadow=HQ; Object.assign(sun.shadow.camera,{left:-48,right:48,top:48,bottom:-48,near:5,far:130}); sun.shadow.mapSize.set(4096,4096); sun.shadow.bias=-.0004; sun.shadow.normalBias=.035; sun.shadow.radius=3;
 const ceilG=new THREE.Group(), cutG=new THREE.Group(); scene.add(ceilG,cutG);
 
 /* ===== Random + palettes ===== */
@@ -147,42 +170,48 @@ const PAL={
  bridal:['#f3e5c8','#8b1e2b','#c9a24a','#efe6d6','#5a0f1f','#d8c39a','#2f2a24','#b86b77','#fff5e1','#1f3a5f'],
  fabric:['#e9eef5','#c9d6e8','#7f9cc0','#1f2f4f','#3a3f47','#8c7b6b','#d9d2c3','#ffffff','#5b6e8c','#2e2b29','#a7b3c4','#b5a48b','#f4efe6']
 };
-const ZONES={men:["Men's wear",'#2f5d8a'],saree:['Sarees','#b0102a'],ladies:['Ladies suits','#c2185b'],bridal:['Bridal and wedding','#a87a12'],kids:['Kids','#1f9e8a'],fabric:['Unstitched fabric','#6d4c41'],service:['Billing, seating, service','#5d5d66']};
+const ZONES={men:["Men's wear",'#2f5d8a'],saree:['Sarees','#b0102a'],ladies:["Women's wear",'#c2185b'],bridal:['Bridal and wedding','#a87a12'],kids:['Kids','#1f9e8a'],fabric:['Unstitched fabric','#6d4c41'],service:['Billing, seating, service','#5d5d66']};
+
+/* ===== Canvas helpers ===== */
+function cvs(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return[c,c.getContext('2d')]}
+function tex(c,rep){const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer.capabilities.getMaxAnisotropy();if(rep){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rep[0],rep[1])}return t}
+function grain(base,dark){const[c,g]=cvs(256,256);g.fillStyle=base;g.fillRect(0,0,256,256);for(let i=0;i<90;i++){const x=rnd()*256;g.strokeStyle=dark;g.globalAlpha=.08+rnd()*.18;g.lineWidth=.5+rnd()*2;g.beginPath();g.moveTo(x,0);for(let y=0;y<=256;y+=16)g.lineTo(x+Math.sin(y/40+i)*3,y);g.stroke()}g.globalAlpha=1;return tex(c)}
 
 /* ===== Materials ===== */
 const std=(c,r=.7,m=0,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m,...o});
+const wallE={emissive:'#3a3630',emissiveIntensity:.5};
 const mats={
- wall:std('#f2efe9',.92,0,{emissive:'#3a3630',emissiveIntensity:.5}), wallc:std('#f2efe9',.92,0,{emissive:'#3a3630',emissiveIntensity:.5}), ceil:std('#fbfaf7',.95,0,{emissive:'#e9e5dc',emissiveIntensity:.75}), cdark:std('#3a3634',.8), clight:new THREE.MeshBasicMaterial({color:'#fff6e2'}),
- wood:std('#4a2e20',.5), dark:std('#2a1f1a',.7), oak:std('#c9965c',.42), back:std('#dcc8a8',.75), backK:std('#cfe9e4',.75),
+ wall:std('#f2efe9',.92,0,wallE), wallc:std('#f2efe9',.92,0,wallE),
+ ceil:std('#fbfaf7',.95,0,{emissive:'#e9e5dc',emissiveIntensity:.75}), cdark:std('#3a3634',.8), clight:new THREE.MeshBasicMaterial({color:'#fff6e2'}),
+ wood:std('#ffffff',.5,0,{map:grain('#4a2e20','#1e110a')}), dark:std('#2a1f1a',.7), oak:std('#ffffff',.42,0,{map:grain('#c9965c','#7a4f26')}), back:std('#dcc8a8',.75), backK:std('#cfe9e4',.75),
  gold:std('#c9a04b',.28,1), chrome:std('#d6d6d6',.2,1), led:new THREE.MeshBasicMaterial({color:'#fff2d2'}),
  cloth:std('#ffffff',.86), zari:std('#d9ab3f',.35,.7), quartz:std('#f4f1ea',.22), sheet:std('#fbfaf4',.95),
- velvet:std('#6e1426',.85), bolster:std('#7a1a2c',.7), mirror:std('#c9d4d8',.12,.85,{emissive:'#5d6a70',emissiveIntensity:.6}), glow:new THREE.MeshBasicMaterial({color:'#ffe9c2'}),
- glass:new THREE.MeshPhysicalMaterial({color:'#cfe3e6',roughness:.05,transmission:0,transparent:true,opacity:.18,metalness:0,depthWrite:false}),
- mann:std('#f3efe9',.35), screen:std('#16202e',.2,.2)
+ velvet:std('#6e1426',.85), signb:std('#4f0d1c',.8), uph:std('#eadcc3',.9), bolster:std('#7a1a2c',.7), glow:new THREE.MeshBasicMaterial({color:'#ffe9c2'}),
+ mirror:std('#eef3f5',.04,1,{emissive:'#7d8a90',emissiveIntensity:.45}),
+ glass:new THREE.MeshPhysicalMaterial({color:'#cfe3e6',roughness:.05,transparent:true,opacity:.18,depthWrite:false}),
+ mann:std('#f3efe9',.35), screen:std('#16202e',.2,.2), street:std('#57504a',.95)
 };
-const CEIL=new Set(['ceil','cdark','clight']), CUT=new Set(['wallc']);
+const CEIL=new Set(['ceil','cdark','clight']), CUT=new Set(['wallc','signb']), NOCAST=new Set(['ceil','cdark','clight','wall','wallc','glass','led','glow','street']);
 const GEO={box:new THREE.BoxGeometry(1,1,1),cylY:new THREE.CylinderGeometry(.5,.5,1,16),cylX:new THREE.CylinderGeometry(.5,.5,1,14).rotateZ(Math.PI/2),cylZ:new THREE.CylinderGeometry(.5,.5,1,14).rotateX(Math.PI/2)};
 const PG=new THREE.PlaneGeometry(1,1);
 
-/* ===== Instanced batching ===== */
+/* ===== Instanced batching (design z is flipped to world -z) ===== */
 const B=new Map();
 function put(m,sh,x,y,z,sx,sy,sz,col){const k=m+'|'+sh;let b=B.get(k);if(!b){b=[];B.set(k,b)}b.push([x,y,-z,sx,sy,sz,col])}
 const box=(m,x,y,z,sx,sy,sz,col)=>put(m,'box',x,y,z,sx,sy,sz,col);
-const F=(ox,oz,ux,uz,vx,vz)=>({ox,oz,ux,uz,vx,vz});
-const subF=(f,u,v,flip)=>({ox:f.ox+f.ux*u+f.vx*v,oz:f.oz+f.uz*u+f.vz*v,ux:f.ux,uz:f.uz,vx:flip?-f.vx:f.vx,vz:flip?-f.vz:f.vz});
-function fb(f,m,u,y,v,su,sy,sv,col,sh='box'){const x=f.ox+f.ux*u+f.vx*v,z=f.oz+f.uz*u+f.vz*v;put(m,sh,x,y,z,Math.abs(f.ux)*su+Math.abs(f.vx)*sv,sy,Math.abs(f.uz)*su+Math.abs(f.vz)*sv,col)}
+const F=(ox,oz,ux,uz,vx,vz,oy=0)=>({ox,oz,ux,uz,vx,vz,oy});
+const subF=(f,u,v,flip)=>({ox:f.ox+f.ux*u+f.vx*v,oz:f.oz+f.uz*u+f.vz*v,ux:f.ux,uz:f.uz,vx:flip?-f.vx:f.vx,vz:flip?-f.vz:f.vz,oy:f.oy});
+function fb(f,m,u,y,v,su,sy,sv,col,sh='box'){const x=f.ox+f.ux*u+f.vx*v,z=f.oz+f.uz*u+f.vz*v;put(m,sh,x,y+f.oy,z,Math.abs(f.ux)*su+Math.abs(f.vx)*sv,sy,Math.abs(f.uz)*su+Math.abs(f.vz)*sv,col)}
 const fcyl=(f,m,u,y,v,len,dia,col)=>fb(f,m,u,y,v,len,dia,dia,col,Math.abs(f.ux)>.5?'cylX':'cylZ');
 function fr(f,u0,u1,v0,v1){const xs=[],zs=[];for(const u of[u0,u1])for(const v of[v0,v1]){xs.push(f.ox+f.ux*u+f.vx*v);zs.push(f.oz+f.uz*u+f.vz*v)}return[Math.min(...xs),Math.min(...zs),Math.max(...xs),Math.max(...zs)]}
-function plane(f,u,y,v,w,h,mat,g=scene){const m=new THREE.Mesh(PG,mat);m.position.set(f.ox+f.ux*u+f.vx*v,y,-(f.oz+f.uz*u+f.vz*v));m.scale.set(w,h,1);m.rotation.y=Math.atan2(f.vx,-f.vz);g.add(m);return m}
+function plane(f,u,y,v,w,h,mat,g=scene){const m=new THREE.Mesh(PG,mat);m.position.set(f.ox+f.ux*u+f.vx*v,y+f.oy,-(f.oz+f.uz*u+f.vz*v));m.scale.set(w,h,1);m.rotation.y=Math.atan2(f.vx,-f.vz);g.add(m);return m}
 
-/* ===== Canvas textures ===== */
-function cvs(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return[c,c.getContext('2d')]}
-function tex(c,rep){const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer.capabilities.getMaxAnisotropy();if(rep){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rep[0],rep[1])}return t}
+/* ===== Textures ===== */
 function marble(){const[c,g]=cvs(1024,1024);g.fillStyle='#eceeed';g.fillRect(0,0,1024,1024);
  for(let i=0;i<900;i++){const x=rnd()*1024,y=rnd()*1024,inD=Math.abs(x-512)+Math.abs(y-512)<512;let a=(x<512)===(y<512)?Math.PI/4:-Math.PI/4;if(!inD)a+=Math.PI/2;
   g.strokeStyle=`rgba(${80+rnd()*40|0},${92+rnd()*30|0},${100+rnd()*30|0},${.08+rnd()*.32})`;g.lineWidth=.6+rnd()*2.6;g.beginPath();let px=x,py=y;g.moveTo(px,py);const L=40+rnd()*220;for(let s=0;s<L;s+=7){px+=Math.cos(a)*7+(rnd()-.5)*2.4;py+=Math.sin(a)*7+(rnd()-.5)*2.4;g.lineTo(px,py)}g.stroke()}
  g.strokeStyle='rgba(95,105,110,.55)';for(const[o,w]of[[40,9],[70,3],[260,5]]){g.lineWidth=w;g.beginPath();g.moveTo(512,o);g.lineTo(1024-o,512);g.lineTo(512,1024-o);g.lineTo(o,512);g.closePath();g.stroke()}
- return tex(c,[W/12,D/12])}
+ return c}
 function sareeTex(body,border,dense=1){const[c,g]=cvs(256,768);g.fillStyle=body;g.fillRect(0,0,256,768);
  g.fillStyle='#e2bb55';for(let y=14;y<520;y+=26/dense)for(let x=30;x<230;x+=26/dense){g.beginPath();g.arc(x+((y/26|0)%2)*13,y,2.2*dense,0,7);g.fill()}
  for(const x of[0,226]){g.fillStyle=border;g.fillRect(x,0,30,768);g.fillStyle='#e2bb55';g.fillRect(x+(x?2:22),0,6,768)}
@@ -193,43 +222,50 @@ function fluted(base,lite){const[c,g]=cvs(128,8);for(let i=0;i<8;i++){g.fillStyl
 function signTex(len,h,title,sub){const k=256/h,w=Math.min(4096,Math.round(len*k));const[c,g]=cvs(w,256);g.fillStyle='#4f0d1c';g.fillRect(0,0,w,256);
  g.strokeStyle='#d8b25a';g.lineWidth=5;g.strokeRect(10,10,w-20,236);g.fillStyle='#e8c878';g.textAlign='center';g.textBaseline='middle';
  g.font='400 112px Marcellus,serif';g.fillText(title,w/2,sub?100:128);if(sub){g.font='600 50px Mulish,sans-serif';g.fillStyle='#f3e6cc';g.fillText(sub,w/2,190)}return tex(c)}
-function brandTex(){const[c,g]=cvs(2048,640);g.textAlign='center';g.textBaseline='middle';g.fillStyle='#ebc96f';g.shadowColor='#ffcf6a';g.shadowBlur=24;
+function brandTex(bg){const[c,g]=cvs(2048,640);if(bg){g.fillStyle=bg;g.fillRect(0,0,2048,640);g.strokeStyle='#d8b25a';g.lineWidth=8;g.strokeRect(16,16,2016,608)}g.textAlign='center';g.textBaseline='middle';g.fillStyle='#ebc96f';g.shadowColor='#ffcf6a';g.shadowBlur=24;
  g.font='400 150px Marcellus,serif';try{g.letterSpacing='14px'}catch(e){}g.fillText(BRAND,1024,300);g.shadowBlur=0;try{g.letterSpacing='4px'}catch(e){}
  g.font='600 58px Mulish,sans-serif';g.fillStyle='#f4e7cf';g.fillText('Sarees · Bridal · Men · Women · Kids · Fabrics',1024,450);
  g.strokeStyle='#d8b25a';g.lineWidth=4;g.beginPath();g.moveTo(560,380);g.lineTo(1488,380);g.stroke();
  g.beginPath();g.arc(1024,120,62,0,7);g.stroke();g.font='400 60px Marcellus,serif';g.fillStyle='#ebc96f';g.fillText('NV',1024,124);return tex(c)}
+function rugTex(){const[c,g]=cvs(1024,856);g.fillStyle='#6e1426';g.fillRect(0,0,1024,856);g.strokeStyle='#d8b25a';for(const[o,w]of[[24,10],[56,4],[90,3]]){g.lineWidth=w;g.strokeRect(o,o,1024-2*o,856-2*o)}
+ g.fillStyle='#8b2436';g.beginPath();g.moveTo(512,170);g.lineTo(820,428);g.lineTo(512,686);g.lineTo(204,428);g.closePath();g.fill();g.stroke();g.fillStyle='#d8b25a';g.beginPath();g.arc(512,428,40,0,7);g.fill();return tex(c)}
 
 const SAREE_C=[['#b0102a','#1d5c3a'],['#0f5e5a','#c9184a'],['#1e3a8a','#b0102a'],['#e0115f','#5a0f8a'],['#ff7a00','#7a1fa2'],['#6a1b9a','#e0115f'],['#136f63','#b0102a'],['#f2e6c9','#8b1e2b'],['#d81b60','#f9a825']];
 const sareeM=SAREE_C.map(([a,b])=>std('#fff',.7,0,{map:sareeTex(a,b),side:THREE.DoubleSide}));
 const lehM=[['#8b1e2b','#5a0f1f'],['#e0115f','#8b1e2b'],['#f3d9b1','#b0102a'],['#1e5a4a','#8b1e2b']].map(([a,b])=>std('#fff',.55,.1,{map:sareeTex(a,b,1.6),side:THREE.DoubleSide}));
 const sherM=std('#fff',.55,.15,{map:sareeTex('#efe1c2','#c9a24a',1.4)});
 
-/* ===== Fixture registry ===== */
+/* ===== Fixture types (schedule) ===== */
 const T={
- R6:{n:'Wall rack, 6 shelves',s:"4'0\" W × 8'0\" H × 2'0\" D",p:'6 compartments of about 15" clear. 18 mm ply carcass in walnut laminate, light-oak shelves, gold PVD steel edge profile, warm LED strip under every shelf front, 4" recessed toe-kick. For folded shirts, jeans, T-shirts and boxed sets.'},
- R3H:{n:'Wall rack, 3 shelves + hanging',s:"4'0\" W × 8'0\" H × 2'0\" D",p:"Steel hanging rail at 4'8\" (side-hang, about 22 garments) with 3 shelves above at 5'4\", 6'3\" and 7'2\". Same carcass and LED detail as R6. Alternate R6 and R3H along the wall."},
- RK6:{n:'Kids rack, 6 shelves',s:"4'0\" W × 7'0\" H × 2'0\" D",p:'Lowered to 7 ft so parents and older kids can reach. Mint back panel, same walnut and gold carcass.'},
+ R6:{n:'Wall rack, 6 shelves',s:"4'0\" W × 8'0\" H × 2'0\" D",p:'6 compartments of about 15" clear. 18 mm ply carcass in walnut laminate, light-oak shelves, gold PVD steel edge profile, warm LED strip under every shelf front, 4" recessed toe-kick.'},
+ R3H:{n:'Wall rack, 3 shelves + hanging',s:"4'0\" W × 8'0\" H × 2'0\" D",p:"Steel hanging rail at 4'8\" (side-hang, about 22 garments) with 3 shelves above at 5'4\", 6'3\" and 7'2\". Alternates with R6 along the walls."},
+ PM:{n:'Pillar with mirror',s:"1'6\" W × 2'0\" D × 8'0\" H",p:"Each pillar on the left wall is boxed in walnut flush with the racks, with a full-length mirror 1'3\" × 6'6\" in a gold frame and an LED strip above, so customers can hold clothes up and see themselves. Racks stop on both sides of the pillar."},
+ RK6:{n:'Kids rack, 6 shelves',s:"4'0\" W × 7'0\" H × 2'0\" D",p:'Lowered to 7 ft so parents and older kids can reach. Mint back panel.'},
  RK3H:{n:'Kids rack, 3 shelves + hanging',s:"4'0\" W × 7'0\" H × 2'0\" D",p:"Hanging rail at 3'8\" for frocks, kurta sets and party wear, 3 shelves above."},
- RS6:{n:'Saree rack, 6 shelves',s:"4'0\" W × 8'0\" H × 1'6\" D",p:'Fixed on the partition wall behind the saree counter. 3 stacks of folded sarees per shelf, about 14 sarees per stack. Shopkeeper pulls from here and opens sarees on the counter.'},
- RSD:{n:'Saree display bay',s:"4'0\" W × 8'0\" H × 1'6\" D",p:"Maroon velvet back with 3 drape rods at about 6'6\" showing open pallus, 2 storage shelves below, LED spot strip above. Sits directly opposite the customer chairs so it is in line of sight while seated."},
- RBH:{n:'Bridal long-hang bay',s:"4'0\" W × 8'0\" H × 2'0\" D",p:"Rail at 6'8\" for sherwanis, achkans and long kurtas (about 4'3\" drop). Top shelf at 7'2\" for safas and turbans; glass shoe shelf at 1'0\" for mojaris (as in your gold-frame reference)."},
- RLN:{n:'Lehenga niche',s:"4'0\" W × 8'0\" H × 2'0\" D",p:"Backlit panel in a gold frame with a mannequin on a 2'4\" round plinth. Hero display for the bridal lehenga of the week."},
- RR:{n:'Fabric roll rack (pigeonholes)',s:"22'5\" W × 6'8\" H × 1'4\" D",p:"7 columns × 7 rows of cells, each 3'2\" W × 11\" H, for 3 ft shirting and suiting rolls lying flat. Starts just above the gaddi top at 1'7\" so it is reachable seated."},
- GD:{n:'Gaddi platform',s:"21'0\" L × 6'0\" D × 1'6\" H",p:'Fixed to the back wall under the roll rack. 18" walnut base with gold kick strip, 4" mattress with white cotton cover, bolsters (takiya) along the wall. Shopkeeper sits and opens fabric here.'},
- GN:{n:'Centre gondola',s:"6'0\" L × 3'0\" W × 4'6\" H",p:"Double-sided, kept low so the view runs front to back. 2 bottom shelves each side (at 0'4\" and 1'0\") for folded stock. Side A: side-hanging rail at 4'2\". Side B: two face-out arms or two more shelves."},
- GK:{n:'Kids gondola',s:"5'0\" L × 2'6\" W × 3'6\" H",p:"Lower version of the centre gondola: 2 bottom shelves, side-hang one face, face-out arms on the other."},
- SS:{n:'Saree hanger stand',s:"6'0\" L × 2'0\" W × 6'2\" H",p:'Free-standing double rail with about 25 sarees on hangers per side, borders and pallus visible. Gold steel frame on a walnut base.'},
- DC:{n:'Display counter with storage',s:"6'0\" L × 2'6\" D × 3'0\" H",p:'Quartz top with gold edge so the customer can lay out a piece; 2 open shelves below facing the walkway for folded stock.'},
- UC:{n:'Saree U-counter',s:"2'6\" D × 2'9\" H",p:"Wraps the front (pillar) end of the partition wall: two 22'6\" arms and a 14'0\" front. White cotton cloth top for opening sarees, fluted walnut front, gold kick. 2'6\" staff aisle between counter and saree racks; customers sit outside on chairs."},
- BC:{n:'Billing counter with POS',s:"5'0\" L × 2'0\" D × 3'5\" H",p:'Very compact cash desk in the middle of the left walk: POS monitor, receipt printer, card machine, cash drawer below. Cashier stands between counter and brand wall.'},
- BW:{n:'Brand wall',s:"10'0\" W × 8'6\" H",p:`Fluted walnut panel with backlit gold "${BRAND}" lettering and LED cove, centred behind the billing counter.`},
- CH:{n:'Customer chair',s:"1'7\" × 1'7\", seat 1'7\" H",p:'Maroon velvet with gold legs. Placed around the saree counter and in front of the gaddi.'},
- TR:{n:'Trial room',s:"4'6\" W × 5'6\" D × 8'0\" H",p:'Partition booths with full-length mirror, hook rail and velvet curtain. Next to the bridal wall.'},
- PD:{n:'Bridal try-on podium + 3-way mirror',s:"4'0\" Ø × 0'5\" H",p:'Raised round podium facing a three-panel mirror so the family can see the outfit from all sides.'},
- SF:{n:'Lounge sofa',s:"5'6\" L × 2'6\" D",p:'Seating for the family facing the podium.'},
- MQ:{n:'Window mannequins',s:"Plinth 6'0\" × 2'0\"",p:'Saree, sherwani and lehenga on a walnut plinth at the glass front, facing the street.'}
+ RS6:{n:'Saree rack, 6 shelves',s:"4'0\" W × 8'0\" H × 1'6\" D",p:'On the partition wall behind the saree counter. 3 stacks of folded sarees per shelf, about 14 per stack.'},
+ RSD:{n:'Saree display bay',s:"4'0\" W × 8'0\" H × 1'6\" D",p:"Maroon velvet back with 3 drape rods at about 6'6\" showing open pallus, 2 storage shelves below, LED spot strip above. Directly opposite the customer chairs."},
+ RBH:{n:'Long-hang bay',s:"4'0\" W × 8'0\" H × 2'0\" D",p:"Rail at 6'8\" for sherwanis, achkans, gowns and long kurtas (about 4'3\" drop). Top shelf at 7'2\" for safas; glass shoe shelf at 1'0\" for mojaris."},
+ RLN:{n:'Lehenga niche',s:"4'0\" W × 8'0\" H × 2'0\" D",p:"Backlit panel in a gold frame with a mannequin on a 2'4\" round plinth."},
+ RR:{n:'Fabric roll rack (pigeonholes)',s:"22'5\" W × 6'8\" H × 1'4\" D",p:"7 columns × 7 rows of cells, each 3'2\" W × 11\" H, for 3 ft shirting and suiting rolls lying flat. Starts just above the gaddi at 1'7\"."},
+ GD:{n:'Gaddi platform (left side)',s:"21'0\" L × 6'0\" D × 1'6\" H",p:'Fixed to the back wall under the roll rack. Walnut base with gold kick strip, 4" mattress with white cotton cover, bolsters along the wall.'},
+ GD2:{n:'Gaddi platform (right side)',s:"11'8\" L × 6'0\" D × 1'6\" H",p:'Second gaddi on the back wall of the right side, for opening sarees and bridal pieces for families. Same build as the left gaddi.'},
+ GR:{n:'Gaddi wall rack (right side)',s:"12'0\" W × 7'0\" H × 1'4\" D",p:"Above the second gaddi, from 1'8\" to 8'8\": a shelf bay of folded sarees, a centre drape bay with 3 lehengas hung face-out, and a shelf bay of bridal sets."},
+ GT:{n:'Existing gate to trial rooms',s:"about 3'6\" wide",p:'Kept clear at the back right corner. Leads to the trial rooms in the back room.'},
+ TR:{n:'Trial room (behind the gate)',s:"4'0\" W × 4'6\" D × 7'6\" H",p:'Two cubicles in the back room with mirror, hooks and velvet curtain. The back room size is a guess; confirm on site.'},
+ GN:{n:'Showcase gondola',s:"6'0\" L × 2'6\" W × 4'6\" H",p:"A row down the middle of the left side. Double-sided and low so the view runs front to back. 2 bottom shelves each side for folded stock; one face side-hangs on a rail at 4'2\", the other has face-out arms or 2 more shelves."},
+ GK:{n:'Kids gondola',s:"5'0\" L × 2'6\" W × 3'6\" H",p:'Lower version of the showcase gondola.'},
+ SS:{n:'Saree hanger stand',s:"6'0\" L × 2'0\" W × 6'2\" H",p:'Free-standing double rail with about 25 sarees on hangers per side, borders and pallus visible.'},
+ DC:{n:'Display counter with storage',s:"6'0\" L × 2'3\" D × 3'0\" H",p:'Along the left walkway. Quartz top with gold edge to lay out a piece; 2 open shelves below for folded stock.'},
+ UC:{n:'Saree U-counter',s:"2'6\" D × 2'9\" H",p:"Wraps the pillar end of the partition: two 22'6\" arms and an 11'6\" front. White cotton cloth top, fluted walnut front, gold kick. 2'6\" staff aisle inside; customers sit outside on chairs."},
+ BC:{n:'Billing counter with POS',s:"5'0\" L × 2'0\" D × 3'5\" H",p:'Compact cash desk on the left walk: POS monitor, receipt printer, card machine, cash drawer below.'},
+ BW:{n:'Brand wall',s:"8'0\" W × 8'6\" H",p:`Fluted walnut panel with backlit gold "${BRAND}" lettering and LED cove, behind the billing counter, between two pillars.`},
+ SO:{n:'Two-seater sofa',s:"5'0\" L × 2'7\" D",p:'Three sofas in a U around a centre table: guest seating between the window statues and the saree counter. Ivory upholstery, maroon cushions.'},
+ CT:{n:'Centre table and rug',s:"3'6\" × 2'2\" × 1'4\" H",p:"Quartz top on a gold frame, on a 12' × 10' maroon and gold rug."},
+ CH:{n:'Customer chair',s:"1'7\" × 1'7\", seat 1'7\" H",p:'Maroon velvet with gold legs, around the saree counter and in front of both gaddis.'},
+ PD:{n:'Try-on podium + 3-way mirror',s:"4'0\" Ø × 0'5\" H",p:'Raised round podium facing a three-panel mirror on the right side.'},
+ MQ:{n:'Window statues',s:'Walnut plinths',p:'Saree, sherwani and lehenga mannequins at the glass front, facing the street.'}
 };
-const FX=[],hits=[],solids=[];
+const FX=[],hits=[],solids=[],aoExtra=[];
 const hitMat=new THREE.MeshBasicMaterial({visible:false});
 function reg(code,r,h,zone,label,solid=true){const o={code,r,h,zone,label:label||T[code].n};FX.push(o);if(solid)solids.push(r);
  const m=new THREE.Mesh(GEO.box,hitMat);m.position.set((r[0]+r[2])/2,h/2,-(r[1]+r[3])/2);m.scale.set(r[2]-r[0],h,r[3]-r[1]);m.userData=o;scene.add(m);hits.push(m);return o}
@@ -241,7 +277,7 @@ function stacks(f,u0,w,y0,y1,d,kind){if(y1-y0<.3)return;const pal=PAL[kind]||PAL
  for(let i=0;i<n;i++){const uc=u0+.08+gap*(i+1)+sw*(i+.5),k=cnt-(rnd()<.3?1+Math.floor(rnd()*3):0);
   for(let j=0;j<k;j++){const y=y0+ph/2+j*(ph+.008);fb(f,'cloth',uc,y,d-.12-sd/2,sw,ph,sd,pick(pal));if(sar)fb(f,'zari',uc,y,d-.115,sw,ph*.4,.012)}}}
 function hang(f,ua,ub,railY,vc,len,wid,kind,th=.11,step=.17){const pal=PAL[kind]||PAL.men;
- for(let u=ua;u<=ub;u+=step){const l=len*(.92+rnd()*.12);fb(f,'cloth',u,railY-.12-l/2,vc,th,l,wid,pick(pal));fb(f,'chrome',u,railY-.04,vc,.03,.1,.03)}}
+ for(let u=ua;u<=ub;u+=step){const l=len*(.92+rnd()*.12),c=pick(pal);fb(f,'cloth',u,railY-.12-l/2,vc,th,l,wid,c);fb(f,'cloth',u,railY-.17,vc,th*1.05,.1,wid*.4,c);fb(f,'chrome',u,railY-.04,vc,.03,.1,.03)}}
 function rack(f,u0,type,o={}){const w=4,d=o.d??2,h=o.h??8,kind=o.kind||'men';
  fb(f,o.back||'back',u0+w/2,h/2,.04,w,h,.08);
  for(const s of[.04,w-.04]){fb(f,'wood',u0+s,h/2,d/2,.08,h,d);fb(f,'gold',u0+s,h/2,d+.01,.09,h,.02)}
@@ -252,50 +288,52 @@ function rack(f,u0,type,o={}){const w=4,d=o.d??2,h=o.h??8,kind=o.kind||'men';
  else if(type==='S3H'){const ry=h-3.3;fb(f,'chrome',u0+w/2,ry,d*.55,w-.16,.07,.07);hang(f,u0+.25,u0+w-.25,ry,d*.55,o.len??(ry-1.3),Math.min(1.55,d-.35),o.hk||kind);run([h-2.65,h-1.75,h-.85],h-.12)}
  else if(type==='SD'){fb(f,'velvet',u0+w/2,4.7,.1,w-.2,5.6,.04);fb(f,'gold',u0+w/2,7.5,.13,w-.3,.05,.03);fb(f,'gold',u0+w/2,1.9,.13,w-.3,.05,.03);
   run([.4,1.05],1.75);fb(f,'oak',u0+w/2,1.8,d/2,w-.16,.07,d-.06);fb(f,'led',u0+w/2,7.75,d-.3,w-.4,.04,.08);
-  for(let i=0;i<3;i++){const u=u0+.75+i*1.25,top=i===1?7.2:6.9;fb(f,'gold',u,top,.45,1.1,.05,.05);plane(f,u,top-2.05,.42,1.02,4,sareeM[(i*3+Math.floor(u0))%sareeM.length])}}
- else if(type==='BH'){fb(f,'chrome',u0+w/2,6.7,d*.55,w-.16,.07,.07);hang(f,u0+.25,u0+w-.25,6.7,d*.55,4.2,1.6,'bridal',.15,.24);shelf(7.15);
+  for(let i=0;i<3;i++){const u=u0+.75+i*1.25,top=i===1?7.2:6.9;fb(f,'gold',u,top,.45,1.1,.05,.05);plane(f,u,top-2.05,.42,1.02,4,sareeM[(i*3+Math.floor(f.oz+u0))%sareeM.length])}}
+ else if(type==='HD'){fb(f,'velvet',u0+w/2,h/2+.2,.1,w-.2,h-.6,.04);const ry=h-.45;fb(f,'gold',u0+w/2,ry,.5,w-.3,.06,.06);fb(f,'led',u0+w/2,h-.22,d-.25,w-.4,.04,.08);
+  for(let i=0;i<3;i++){const u=u0+.75+i*1.25;plane(f,u,ry-.1-(h-1.3)/2,.48,1.05,h-1.3,lehM[(i+1)%lehM.length])}}
+ else if(type==='BH'){fb(f,'chrome',u0+w/2,6.7,d*.55,w-.16,.07,.07);hang(f,u0+.25,u0+w-.25,6.7,d*.55,4.2,1.6,o.kind||'bridal',.15,.24);shelf(7.15);
   for(let i=0;i<3;i++){fb(f,'cloth',u0+.75+i*1.25,7.45,d*.55,.72,.42,.72,pick(['#c0392b','#d4a63a','#f3e5c8','#8b1e2b','#e67e22']),'cylY');fb(f,'zari',u0+.75+i*1.25,7.72,d*.55+.2,.06,.22,.06)}
   fb(f,'glass',u0+w/2,1.0,d/2,w-.16,.04,d-.1);fb(f,'gold',u0+w/2,1.0,d-.03,w-.16,.05,.03);
   for(let i=0;i<5;i++)for(const s of[-.09,.09])fb(f,'cloth',u0+.45+i*.78+s,1.08,d*.6,.16,.12,.62,pick(['#d4a63a','#8b1e2b','#f3e5c8','#5a3a22']))}
  else if(type==='LN'){fb(f,'glow',u0+w/2,4.4,.1,w-.5,6.4,.02);for(const s of[.25,w-.25])fb(f,'gold',u0+s,4.4,.14,.08,6.5,.04);fb(f,'gold',u0+w/2,7.65,.14,w-.42,.08,.04);fb(f,'gold',u0+w/2,1.15,.14,w-.42,.08,.04);
-  const c=f.ox+f.ux*(u0+w/2)+f.vx*1.05,z=f.oz+f.uz*(u0+w/2)+f.vz*1.05;mannequin(c,z,f.vx,f.vz,'lehenga',lehM[Math.floor(u0/4)%lehM.length],.4)}
+  const c=f.ox+f.ux*(u0+w/2)+f.vx*1.05,z=f.oz+f.uz*(u0+w/2)+f.vz*1.05;mannequin(c,z,f.vx,f.vz,'lehenga',lehM[Math.floor(Math.abs(f.oz+u0)/4)%lehM.length],.4)}
 }
-function wallRun(f,mods,o,zone,codes){mods.forEach((t,i)=>{const op=typeof o==='function'?o(i,t):o;rack(f,i*4,t,op);reg(codes[t],fr(f,i*4,i*4+4,0,op.d??2),op.h??8,zone)})}
+function wallRun(f,mods,o,zone,codes,u0=0){mods.forEach((t,i)=>{const op=typeof o==='function'?o(i,t):o;rack(f,u0+i*4,t,op);reg(codes[t],fr(f,u0+i*4,u0+i*4+4,0,op.d??2),(op.h??8)+f.oy,zone)})}
 function fascia(f,u0,len,h,d,title,sub){fb(f,'wood',u0+len/2,h+.6,d/2,len,1.1,d);plane(f,u0+len/2,h+.6,d+.012,len-.1,1,new THREE.MeshBasicMaterial({map:signTex(len,1,title,sub)}))}
-
-function mannequin(x,z,fx,fz,kind,mat,base=0){const g=new THREE.Group();g.position.set(x,base,-z);g.rotation.y=Math.atan2(fx,-fz);scene.add(g);
- const M=(geo,m,px,py,pz)=>{const k=new THREE.Mesh(geo,m);k.position.set(px,py,pz);g.add(k);return k};
- M(new THREE.CylinderGeometry(1.15,1.15,.5,40),mats.wood,0,-.25+.25,0).position.y=.25-.25+.25;
+const castList=[];
+function mannequin(x,z,fx,fz,kind,mat,base=0){const g=new THREE.Group();g.position.set(x,base,-z);g.rotation.y=Math.atan2(fx,-fz);scene.add(g);aoExtra.push([x,z,1.3]);
+ const M=(geo,m,px,py,pz)=>{const k=new THREE.Mesh(geo,m);k.position.set(px,py,pz);k.castShadow=true;k.receiveShadow=true;g.add(k);return k};
+ M(new THREE.CylinderGeometry(1.15,1.15,.5,40),mats.wood,0,.25,0);
  M(new THREE.TorusGeometry(1.15,.04,8,48),mats.gold,0,.5,0).rotation.x=Math.PI/2;
  const b=.5;
  if(kind==='lehenga'){M(new THREE.CylinderGeometry(.3,1.05,3.3,40,1,true),mat,0,b+1.65,0);M(new THREE.CylinderGeometry(.24,.3,1.3,24),mat,0,b+3.95,0);
-  const du=M(PG,mats.velvet.clone(),0,b+3.2,-.34);du.scale.set(1.2,2.8,1);du.material=mat;du.rotation.x=.12}
- else if(kind==='saree'){M(new THREE.CylinderGeometry(.3,.52,3.4,32),mat,0,b+1.7,0);M(new THREE.CylinderGeometry(.24,.3,1.3,24),mat,0,b+3.95,0);const p=M(PG,mat,.05,b+3,.36);p.scale.set(.7,2.6,1);p.rotation.z=.32}
+  const du=M(PG,mat,0,b+3.2,-.34);du.scale.set(1.2,2.8,1);du.rotation.x=.12;du.castShadow=false}
+ else if(kind==='saree'){M(new THREE.CylinderGeometry(.3,.52,3.4,32),mat,0,b+1.7,0);M(new THREE.CylinderGeometry(.24,.3,1.3,24),mat,0,b+3.95,0);const p=M(PG,mat,.05,b+3,.36);p.scale.set(.7,2.6,1);p.rotation.z=.32;p.castShadow=false}
  else{for(const s of[-.15,.15])M(new THREE.CylinderGeometry(.11,.1,1.7,12),mats.sheet,s,b+.85,0);M(new THREE.CylinderGeometry(.33,.46,2.8,28),mat,0,b+2.95,0);M(new THREE.CylinderGeometry(.4,.33,.45,24),mat,0,b+4.5,0);
   M(new THREE.CylinderGeometry(.3,.28,.32,20),std('#b0102a',.6),0,b+5.75,0)}
  M(new THREE.CylinderGeometry(.07,.08,.35,12),mats.mann,0,b+4.75,0);M(new THREE.SphereGeometry(.27,24,16),mats.mann,0,b+5.2+(kind==='sherwani'?.25:0),0)}
 
-function gondola(cx,cz,alongZ,o={}){const L=o.len??6,Dp=o.dep??3,h=o.h??4.5,kind=o.kind||'men',f=alongZ?F(cx,cz,0,1,1,0):F(cx,cz,1,0,0,1),hd=Dp/2;
+function gondola(cx,cz,alongZ,o={}){const L=o.len??6,Dp=o.dep??2.5,h=o.h??4.5,kind=o.kind||'men',f=alongZ?F(cx,cz,0,1,1,0):F(cx,cz,1,0,0,1),hd=Dp/2;
  fb(f,'dark',0,.15,0,L-.2,.3,Dp-.2);fb(f,'back',0,h/2,0,L-.1,h,.12);
  for(const s of[-1,1]){fb(f,'wood',s*(L/2-.05),h/2,0,.1,h,Dp);fb(f,'gold',0,h-.12,s*(hd+.01),L,.05,.02)}
  fb(f,'wood',0,h-.05,0,L+.04,.1,Dp+.04);
  for(const s of[-1,1]){const sf=subF(f,-L/2,0,s<0);
   for(const[y,t]of[[.3,.95],[.98,1.55]]){fb(sf,'oak',L/2,y,hd/2+.04,L-.2,.06,hd-.08);fb(sf,'gold',L/2,y,hd-.02,L-.2,.06,.02);stacks(sf,.1,L-.2,y+.03,t,hd,kind)}
   const ry=h-.3;
-  if(s<0){fb(sf,'chrome',L/2,ry,hd*.53,L-.3,.06,.06);hang(sf,.35,L-.35,ry,hd*.53,ry-1.75,hd-.2,o.hk||kind)}
+  if(s<0){fb(sf,'chrome',L/2,ry,hd*.53,L-.3,.06,.06);hang(sf,.35,L-.35,ry,hd*.53,ry-1.75,hd-.15,o.hk||kind)}
   else if(o.sideB==='shelf'){for(const[y,t]of[[2.05,3.1],[3.15,h-.15]]){fb(sf,'oak',L/2,y,hd/2+.04,L-.2,.06,hd-.08);stacks(sf,.1,L-.2,y+.03,t,hd,kind)}}
-  else{for(const u of[L*.27,L*.73]){fb(sf,'chrome',u,ry-.2,hd/2+.1,.05,.05,hd-.2);for(let k=0;k<5;k++)fb(sf,'cloth',u,ry-.3-(ry-1.9)/2,.3+k*.24,1.35,ry-1.9,.06,pick(PAL[o.hk||kind]))}}}
+  else{for(const u of[L*.27,L*.73]){fb(sf,'chrome',u,ry-.2,hd/2+.05,.05,.05,hd-.1);for(let k=0;k<4;k++)fb(sf,'cloth',u,ry-.3-(ry-1.9)/2,.28+k*.22,1.35,ry-1.9,.06,pick(PAL[o.hk||kind]))}}}
  for(const u of[-L/3,0,L/3])for(let j=0;j<4;j++)fb(f,'cloth',u,h+.04+j*.08,0,.9,.075,1,pick(PAL[kind]));
  reg(o.code||'GN',fr(f,-L/2,L/2,-hd,hd),h,o.zone||'men',o.label)}
 
 function sareeStand(cx,cz,alongZ){const L=6,h=6.2,f=alongZ?F(cx,cz,0,1,1,0):F(cx,cz,1,0,0,1);
  fb(f,'wood',0,.25,0,L,.5,2);fb(f,'gold',0,.52,0,L+.04,.04,2.04);
- for(const u of[-L/2+.06,L/2-.06]){fb(f,'gold',u,h/2,0,.12,h,.12);}
+ for(const u of[-L/2+.06,L/2-.06])fb(f,'gold',u,h/2,0,.12,h,.12);
  fb(f,'velvet',0,h+.2,0,L,.45,.12);fb(f,'gold',0,h-.03,0,L,.06,.14);
- for(const s of[-.48,.48]){fb(f,'gold',0,5.95,s,L-.1,.06,.06);for(let u=-L/2+.3;u<=L/2-.3;u+=.22){const c=pick(PAL.saree);fb(f,'cloth',u,5.85-1.55,s,.05,3.1,.82,c);fb(f,'zari',u,2.95,s,.056,.24,.83)}}
+ for(const s of[-.48,.48]){fb(f,'gold',0,5.95,s,L-.1,.06,.06);for(let u=-L/2+.3;u<=L/2-.3;u+=.22){fb(f,'cloth',u,5.85-1.55,s,.05,3.1,.82,pick(PAL.saree));fb(f,'zari',u,2.95,s,.056,.24,.83)}}
  reg('SS',fr(f,-L/2,L/2,-1,1),h+.4,'saree')}
 
-function smallCounter(x0,z0,z1,kind){const L=z1-z0,dp=2.5,h=3,f=F(x0+dp,z0,0,1,-1,0);
+function smallCounter(x0,z0,z1,kind){const L=z1-z0,dp=2.25,h=3,f=F(x0+dp,z0,0,1,-1,0);
  fb(f,'wood',L/2,h/2,.15,L,h,.3);for(const s of[.05,L-.05])fb(f,'wood',s,h/2,dp/2,.1,h,dp);fb(f,'dark',L/2,.2,dp/2,L-.2,.4,dp-.1);
  fb(f,'quartz',L/2,h-.06,dp/2,L+.2,.12,dp+.15);fb(f,'gold',L/2,h-.15,dp+.08,L+.2,.06,.02);
  const sf=subF(f,0,.3,false);for(const[y,t]of[[.4,1.45],[1.5,2.8]]){fb(f,'oak',L/2,y,dp/2+.15,L-.2,.06,dp-.3);stacks(sf,.1,L-.2,y+.03,t,dp-.3,kind)}
@@ -306,74 +344,105 @@ function chair(x,z,vx,vz){const f=F(x,z,vz,vx,vx,vz);fb(f,'velvet',0,1.45,0,1.55
  for(const a of[-.65,.65])for(const b of[-.65,.65])fb(f,'gold',a,.62,b,.07,1.25,.07);
  fb(f,'velvet',0,2.5,-.7,1.55,1.8,.2);fb(f,'gold',0,3.42,-.7,1.58,.06,.24);reg('CH',fr(f,-.8,.8,-.82,.8),3.45,'service')}
 
+function sofa(x,z,vx,vz,L=5){const f=F(x,z,vz,vx,vx,vz);
+ fb(f,'wood',0,.35,0,L,.3,2.55);for(const a of[-L/2+.2,L/2-.2])for(const b of[-1.05,1.05])fb(f,'gold',a,.1,b,.12,.2,.12);
+ for(const s of[-1,1])fb(f,'uph',s*L/4,.75,.15,L/2-.5,.45,2.1);
+ fb(f,'uph',0,1.55,-1.02,L-.8,1.6,.5);for(const s of[-1,1]){fb(f,'uph',s*(L/2-.22),1.05,0,.45,1.05,2.55);fb(f,'gold',s*(L/2-.22),1.58,0,.47,.04,2.57)}
+ for(const s of[-1,1])fb(f,'velvet',s*L/4.2,1.35,-.6,1,.85,.25);
+ reg('SO',fr(f,-L/2,L/2,-1.3,1.3),2.4,'service')}
+
 function counterSeg(x0,z0,x1,z1,faces){const h=2.75,cx=(x0+x1)/2,cz=(z0+z1)/2,sx=x1-x0,sz=z1-z0;
  box('wood',cx,h/2,cz,sx,h-.1,sz);box('sheet',cx,h-.02,cz,sx+.15,.08,sz+.15);box('gold',cx,.07,cz,sx+.03,.14,sz+.03);box('gold',cx,h-.12,cz,sx+.04,.05,sz+.04);
  const fl=fluted('#4a2e20','#5b3a28');
  for(const[fx,fz]of faces){const len=fx?sz:sx,t=tex(fl,[len*2.5,1]),m=std('#fff',.55,0,{map:t});const f=F(fx>0?x1:fx<0?x0:cx,fz>0?z1:fz<0?z0:cz,fz?1:0,fx?1:0,fx,fz);plane(f,0,1.4,.012,len-.04,2.25,m)}}
 
 /* ===== Shell ===== */
-const floorM=std('#fff',.14,0,{map:marble()});
-const floor=new THREE.Mesh(new THREE.PlaneGeometry(W,D),floorM);floor.rotation.x=-Math.PI/2;floor.position.set(W/2,0,-D/2);scene.add(floor);
-box('wall',-.25,H/2,D/2,.5,H,D+1);box('wallc',W+.25,H/2,D/2,.5,H,D+1);box('wall',W/2,H/2,D+.25,W+1,H,.5);
+const floorM=std('#fff',.14,0,{map:tex(marble(),[W/12,D/12])});
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(W,D),floorM);floor.rotation.x=-Math.PI/2;floor.position.set(W/2,0,-D/2);floor.receiveShadow=true;scene.add(floor);
+const floor2=new THREE.Mesh(new THREE.PlaneGeometry(8,AD),std('#fff',.2,0,{map:tex(marble(),[.7,.6])}));floor2.rotation.x=-Math.PI/2;floor2.position.set(40,0,-(D+AD/2));floor2.receiveShadow=true;scene.add(floor2);
+const street=new THREE.Mesh(new THREE.PlaneGeometry(W+30,18),mats.street);street.rotation.x=-Math.PI/2;street.position.set(W/2,-.02,9);scene.add(street);
+const floors=[floor,floor2,street];
+box('street',W/2,.12,-1.2,W+30,.24,1.6);
+// walls
+box('wall',-.25,H/2,D/2,.5,H,D+1);box('wallc',W+.25,H/2,DT/2,.5,H,DT+1);
+box('wall',GX0/2-.25,H/2,D+.25,GX0+.5,H,.5);box('wall',(GX1+W)/2+.25,H/2,D+.25,W-GX1+.5,H,.5);box('wall',(GX0+GX1)/2,8.85,D+.25,GX1-GX0,3.3,.5);
+for(const x of[GX0,GX1])box('wood',x,3.6,D+.25,.25,7.2,.7);box('wood',(GX0+GX1)/2,7.25,D+.25,GX1-GX0+.25,.2,.7);
+reg('GT',[GX0,D-.3,GX1,D+.3],7.2,'service',null,false);
+box('wall',35.75,H/2,D+AD/2,.5,H,AD);box('wall',40,H/2,DT+.25,9,H,.5);box('ceil',40,H+.05,D+AD/2,8,.1,AD);box('clight',38,H-.02,D+3,.6,.03,.6);box('clight',42,H-.02,D+3,.6,.03,.6);
+// back room: two trial rooms
+box('wood',40,3.75,76.75,.2,7.5,4.5);box('wood',40,7.45,74.5,8,.3,.25);
+for(const[cx,open]of[[38,0],[42,.9]]){box('velvet',cx-open/2,3.8,74.55,3.6-open,7,.06);box('mirror',cx,3.9,78.96,1.8,5.6,.03);box('gold',cx,3.9,78.98,1.95,5.75,.02);box('oak',cx+1.2,1.25,77,1,.12,1.4);box('gold',cx-1.4,5.6,78.8,.4,.06,.3)}
+reg('TR',[36,74.5,40,79],7.5,'service');reg('TR',[40,74.5,44,79],7.5,'service');
+// front: glass, band, exterior sign
 box('wallc',W/2,9.5,-.2,W,2,.4);box('dark',W/2,.15,-.2,W,.3,.4);
 for(let x=0;x<=W;x+=W/8)box('gold',x,4.4,-.2,.18,8.8,.3);
-for(let i=0;i<8;i++){const x0=i*W/8;if(!(x0>=5.5&&x0<11)&&!(x0>=33&&x0<38.5))box('glass',x0+W/16,4.4,-.15,W/8,8.4,.06)}
-box('wall',BX,H/2,(P0+P1)/2,1,H,P1-P0);solids.push([BX-.5,P0,BX+.5,P1]);
-for(const z of[8,58]){box('wood',BX,H/2,z,1.6,H,1.6);for(const s of[-1,1])box('mirror',BX+s*.81,4.6,z,.02,6.5,1.1);box('gold',BX,8.2,z,1.64,.08,1.64);solids.push([BX-.8,z-.8,BX+.8,z+.8])}
+for(let i=0;i<8;i++){const x0=i*W/8;if(i!==1&&i!==6)box('glass',x0+W/16,4.4,-.15,W/8,8.4,.06)}
+box('signb',W/2,9.5,-.47,32,1.9,.12);plane(F(W/2,-.54,1,0,0,-1),0,9.5,0,31.6,1.75,new THREE.MeshBasicMaterial({map:brandTex('#4f0d1c')}),cutG);
+// partition wall: pillar to back wall
+box('wall',BX,H/2,(P0+D)/2,1,H,D-P0);solids.push([BX-.5,P0,BX+.5,D]);
 box('mirror',BX,4.6,P0-.01,.8,6,.02);box('gold',BX,7.7,P0-.02,.95,.06,.04);
 // ceiling
 box('ceil',W/2,H+.05,D/2,W,.1,D);
-for(const[x,w]of[[1.5,3],[25.2,3.6]]){box('ceil',x,10.15,D/2,w,.7,D);box('clight',x+(x<5?w/2+.04:-w/2-.04),9.86,D/2,.05,.05,D)}
+for(const[x,w]of[[1.5,3],[24.5,3]]){box('ceil',x,10.15,D/2,w,.7,D);box('clight',x+(x<5?w/2+.04:-w/2-.04),9.86,D/2,.05,.05,D)}
 box('ceil',W/2,10.1,1.5,W,.8,3);
-for(let z=12;z<=62;z+=5)for(const x of[11,16.5])box('clight',x,H-.02,z,2.6,.04,2.6);
-for(let z=6;z<=68;z+=4)box('clight',4.2,H-.02,z,.55,.03,.55,undefined),box('clight',22,H-.02,z,.55,.03,.55);
-box('cdark',BX+2.2,H-.03,D/2,.5,.05,D-4);
+for(let z=10;z<=64;z+=4.5)for(const x of[10.5,15.5])box('clight',x,H-.02,z,2.6,.04,2.6);
+for(let z=6;z<=68;z+=4)box('clight',4.2,H-.02,z,.55,.03,.55);
+box('cdark',BX+2.7,H-.03,D/2,.5,.05,D-4);
 for(let z=6;z<=68;z+=5)for(const x of[33,40])put('clight','cylY',x,H-.02,z,.6,.03,.6);
-// back door (existing)
-box('wood',41.1,3.6,D-.05,3.7,7.2,.1);box('dark',41.1,3.5,D-.11,3.1,7,.04);
 
-/* ===== Left wall: men's ===== */
-const kindsA=['men','men','jeans','tees','men','men','jeans'];
-const fL=F(0,3,0,1,1,0);wallRun(fL,['S6','S3H','S6','S3H','S6','S3H','S6'],(i)=>({kind:kindsA[i]}),'men',{S6:'R6',S3H:'R3H'});
-fascia(fL,0,28,8,2,"MEN'S WEAR",'Shirts · T-shirts · Jeans · Trousers');
-const kindsB=['ethnic','formal','ethnic','formal','ethnic','formal','ethnic'];
-const fL2=F(0,41,0,1,1,0);wallRun(fL2,['S6','S3H','S6','S3H','S6','S3H','S6'],(i)=>({kind:kindsB[i],len:i%4===1?2.7:3.3}),'men',{S6:'R6',S3H:'R3H'});
-fascia(fL2,0,28,8,2,"MEN'S ETHNIC AND FORMAL",'Kurtas · Blazers · Suits · Indo-western');
-// brand wall + billing
-{const f=F(0,31,0,1,1,0);fb(f,'wood',5,4.4,.1,10,8.8,.2);const fm=std('#fff',.5,0,{map:tex(fluted('#3f271b','#553624'),[40,1])});plane(f,5,4.4,.205,9.9,8.7,fm);
- fb(f,'glow',5,8.95,.15,10.2,.06,.3);fb(f,'gold',5,8.82,.22,10,.06,.04);fb(f,'gold',5,.12,.22,10,.08,.04);
- plane(f,5,6.6,.23,9,2.8,new THREE.MeshBasicMaterial({map:brandTex(),transparent:true}));reg('BW',fr(f,0,10,0,.25),8.8,'service',null,true);
- const c=F(4.6,33.5,0,1,-1,0);/* u along z, v toward wall */
- box('wood',3.6,1.65,36,2,3.3,5);box('quartz',3.6,3.36,36,2.25,.12,5.25);box('gold',4.62,3.2,36,.02,.06,5.2);box('gold',3.6,.07,36,2.04,.14,5.04);
- plane(F(4.6,36,0,1,1,0),0,1.75,.012,4.8,2.6,std('#fff',.5,0,{map:tex(fluted('#4a2e20','#5b3a28'),[12,1])}));
+/* ===== Left wall: men's, pillars with mirrors, brand wall ===== */
+function mirrorAt(x,y,z,w,h,rot){const m=new Reflector(new THREE.PlaneGeometry(w,h),{clipBias:.003,textureWidth:Math.round(w*180),textureHeight:Math.round(h*180),color:0xc8c8c8});m.position.set(x,y,-z);m.rotation.y=rot;scene.add(m);return m}
+const PIL=[19,37,55];
+for(const z of PIL){box('wall',.5,H/2,z,1,H,1.5);box('wood',1.5,4,z,1,8,1.5);box('gold',2.01,4,z,.02,8,1.5);
+ box('gold',2.03,4.2,z,.02,6.65,1.4);mirrorAt(2.05,4.2,z,1.25,6.5,Math.PI/2);box('led',2.1,7.75,z,.1,.04,1.2);box('wood',1,8.6,z,2,1.2,1.5);reg('PM',[0,z-.75,2,z+.75],8,'men')}
+const ABk=['S6','S3H','S6','S3H'];
+const fL1=F(0,2.25,0,1,1,0);wallRun(fL1,ABk,i=>({kind:['tees','men','jeans','tees'][i]}),'men',{S6:'R6',S3H:'R3H'});fascia(fL1,0,16,8,2,"MEN'S CASUAL",'T-shirts · Jeans · Casual shirts');
+const fL2=F(0,19.75,0,1,1,0);wallRun(fL2,ABk,i=>({kind:['men','formal','men','formal'][i],len:2.8}),'men',{S6:'R6',S3H:'R3H'});fascia(fL2,0,16,8,2,"MEN'S FORMAL",'Shirts · Trousers · Blazers · Suits');
+box('wood',1,4.25,36,2,8.5,.5);
+const fL3=F(0,37.75,0,1,1,0);rack(fL3,0,'S6',{kind:'men'});reg('R6',fr(fL3,0,4,0,2),8,'men');rack(fL3,12,'S3H',{kind:'ethnic',len:3.3});reg('R3H',fr(fL3,12,16,0,2),8,'men');
+{const f=F(0,41.75,0,1,1,0);fb(f,'wood',4,4.4,.1,8,8.8,.2);plane(f,4,4.4,.205,7.9,8.7,std('#fff',.5,0,{map:tex(fluted('#3f271b','#553624'),[32,1])}));
+ fb(f,'glow',4,8.95,.15,8.2,.06,.3);fb(f,'gold',4,8.82,.22,8,.06,.04);fb(f,'gold',4,.12,.22,8,.08,.04);
+ plane(f,4,6.6,.23,7.6,2.4,new THREE.MeshBasicMaterial({map:brandTex(),transparent:true}));reg('BW',fr(f,0,8,0,.25),8.8,'service');
+ const zc=45.75;box('wood',3.6,1.65,zc,2,3.3,5);box('quartz',3.6,3.36,zc,2.25,.12,5.25);box('gold',4.62,3.2,zc,.02,.06,5.2);box('gold',3.6,.07,zc,2.04,.14,5.04);
+ plane(F(4.6,zc,0,1,1,0),0,1.75,.012,4.8,2.6,std('#fff',.5,0,{map:tex(fluted('#4a2e20','#5b3a28'),[12,1])}));
  {const[cv,g]=cvs(256,256);g.fillStyle='#d8b25a';g.textAlign='center';g.textBaseline='middle';g.font='400 120px Marcellus,serif';g.fillText('NV',128,136);g.strokeStyle='#d8b25a';g.lineWidth=6;g.beginPath();g.arc(128,128,110,0,7);g.stroke();
-  plane(F(4.62,36,0,1,1,0),0,1.9,.02,1.3,1.3,new THREE.MeshBasicMaterial({map:tex(cv),transparent:true}))}
- box('gold',3.2,3.75,36.6,.06,.7,.06);box('screen',3.3,4.35,36.6,.12,.85,1.4);box('dark',3.25,4.35,36.6,.04,.95,1.5);
- box('dark',3.9,3.47,36.6,.6,.08,1.2);box('dark',3.4,3.6,34.5,.8,.4,.7);box('dark',3.9,3.48,35.5,.35,.06,.25);
- box('wood',1.4,1.25,36.3,1.1,.12,1.1);box('chrome',1.4,.62,36.3,.08,1.25,.08);
- reg('BC',[2.6,33.5,4.6,38.5],3.5,'service')}
-// display counters along the walk
-smallCounter(8,11,17,'men');smallCounter(8,21,27,'jeans');smallCounter(8,46,52,'ladies');
+  plane(F(4.62,zc,0,1,1,0),0,1.9,.02,1.3,1.3,new THREE.MeshBasicMaterial({map:tex(cv),transparent:true}))}
+ box('gold',3.2,3.75,zc+.6,.06,.7,.06);box('screen',3.3,4.35,zc+.6,.12,.85,1.4);box('dark',3.25,4.35,zc+.6,.04,.95,1.5);
+ box('dark',3.9,3.47,zc+.6,.6,.08,1.2);box('dark',3.4,3.6,zc-1.5,.8,.4,.7);box('dark',3.9,3.48,zc-.5,.35,.06,.25);
+ box('wood',1.4,1.25,zc+.3,1.1,.12,1.1);box('chrome',1.4,.62,zc+.3,.08,1.25,.08);
+ reg('BC',[2.6,zc-2.5,4.6,zc+2.5],3.5,'service')}
+const fL4=F(0,55.75,0,1,1,0);wallRun(fL4,['S6','S3H','S6'],i=>({kind:'ethnic',len:3.3}),'men',{S6:'R6',S3H:'R3H'});fascia(fL4,0,12,8,2,"MEN'S ETHNIC",'Kurtas · Pathani · Indo-western');
+box('wood',1,4.25,68.25,2,8.5,.5);
+smallCounter(7,22,28,'men');smallCounter(7,30,36,'jeans');smallCounter(7,52,58,'ladies');
 
-/* ===== Centre ===== */
-gondola(15,9,true,{kind:'tees',hk:'men'});gondola(21,9,true,{kind:'jeans',hk:'men',sideB:'shelf'});
-gondola(15,52.5,true,{kind:'ladies',zone:'ladies',label:'Centre gondola (ladies suits and kurtis)'});
-sareeStand(22.5,50,false);sareeStand(22.5,55.5,false);
-mannequin(22.6,3,0,-1,'saree',sareeM[0]);mannequin(25,3.4,0,-1,'sherwani',sherM);mannequin(20.2,3.4,0,-1,'lehenga',lehM[1]);
-box('wood',22.6,.12,3.2,8.2,.24,2.8);reg('MQ',[18.5,1.8,26.6,4.6],6,'bridal');
+/* ===== Left side middle: showcase row + saree stands ===== */
+[['tees','men','men'],['jeans','men','men','shelf'],['formal','formal','men'],['ethnic','ethnic','men'],['ladies','ladies','ladies']].forEach(([k,hk,zone,sb],i)=>gondola(13.25,22+i*8,true,{kind:k,hk,zone,sideB:sb,label:'Showcase gondola, centre row'}));
+sareeStand(19.5,48,true);sareeStand(19.5,55.5,true);
 
-/* ===== Partition: saree bays + U counter ===== */
+/* ===== Front: window statues + guest lounge ===== */
+mannequin(15.5,3,0,-1,'lehenga',lehM[1]);mannequin(19,3,0,-1,'saree',sareeM[0]);mannequin(22.5,3,0,-1,'sherwani',sherM);
+box('wood',19,.12,3,9.4,.24,2.8);reg('MQ',[14.3,1.6,23.7,4.4],6,'bridal');
+mannequin(29.2,3,0,-1,'sherwani',sherM);mannequin(31.8,3,0,-1,'lehenga',lehM[0]);box('wood',30.5,.12,3,5.4,.24,2.8);reg('MQ',[27.8,1.6,33.2,4.4],6,'bridal');
+{const rug=new THREE.Mesh(PG,std('#fff',.95,0,{map:rugTex()}));rug.rotation.x=-Math.PI/2;rug.position.set(18.7,.012,-10.6);rug.scale.set(12,10,1);rug.receiveShadow=true;scene.add(rug)}
+sofa(18.7,14.1,0,-1);sofa(13.6,10.2,1,0);sofa(23.8,10.2,-1,0);
+box('quartz',18.7,1.32,10,3.5,.1,2.1);box('gold',18.7,1.25,10,3.55,.05,2.15);for(const a of[-1.6,1.6])for(const b of[-.9,.9])box('gold',18.7+a,.63,10+b,.08,1.25,.08);box('glass',18.7,.5,10,3.3,.04,1.9);
+for(let j=0;j<3;j++)box('cloth',18.2,1.42+j*.06,10,.9,.05,1.1,pick(PAL.saree));
+reg('CT',[16.95,8.95,20.45,11.05],1.4,'service');
+
+/* ===== Partition: saree U-counter at the pillar end ===== */
 const fPL=F(BX-.5,P0+1,0,1,-1,0),fPR=F(BX+.5,P0+1,0,1,1,0);
 wallRun(fPL,['S6','SD','S6','S6'],{d:1.5,kind:'saree'},'saree',{S6:'RS6',SD:'RSD'});
 wallRun(fPR,['S6','S6','SD','S6'],{d:1.5,kind:'saree'},'saree',{S6:'RS6',SD:'RSD'});
 fascia(fPL,0,16,8,1.5,'SAREES','Banarasi · Kanjivaram · Silk · Georgette · Cotton');
 fascia(fPR,0,16,8,1.5,'SAREES','Banarasi · Kanjivaram · Silk · Georgette · Cotton');
-counterSeg(20,21.5,22.5,44,[[-1,0]]);counterSeg(31.5,21.5,34,44,[[1,0]]);counterSeg(22.5,21.5,31.5,24,[[0,-1]]);
-reg('UC',[20,21.5,22.5,44],2.75,'saree','Saree U-counter, left arm');reg('UC',[31.5,21.5,34,44],2.75,'saree','Saree U-counter, right arm');reg('UC',[22.5,21.5,31.5,24],2.75,'saree','Saree U-counter, front');
-for(const z of[26.5,30,33.5,37,40.5]){chair(18.4,z,1,0);chair(35.6,z,-1,0)}
-for(const x of[23.2,26,28.8,31.6])chair(x,19.6,0,1);
+counterSeg(19.5,19.5,22,42,[[-1,0]]);counterSeg(31,19.5,33.5,42,[[1,0]]);counterSeg(22,19.5,31,22,[[0,-1]]);
+reg('UC',[19.5,19.5,22,42],2.75,'saree','Saree U-counter, left arm');reg('UC',[31,19.5,33.5,42],2.75,'saree','Saree U-counter, right arm');reg('UC',[22,19.5,31,22],2.75,'saree','Saree U-counter, front');
+for(const z of[24.5,28,31.5,35,38.5]){chair(17.9,z,1,0);chair(35.1,z,-1,0)}
+// partition behind the U: women's racks both faces
+const fPL2=F(BX-.5,43,0,1,-1,0);wallRun(fPL2,['S6','S3H','S6','S3H','S6'],{kind:'ladies'},'ladies',{S6:'R6',S3H:'R3H'});fascia(fPL2,0,20,8,2,'LADIES SUITS AND KURTIS','Suits · Kurtis · Dress material · Western');
+const fPR2=F(BX+.5,43,0,1,1,0);wallRun(fPR2,['S6','BH','LN','S3H'],{kind:'ladies'},'ladies',{S6:'R6',BH:'RBH',LN:'RLN',S3H:'R3H'});fascia(fPR2,0,16,8,2,"WOMEN'S ETHNIC",'Lehengas · Gowns · Party wear');
 
-/* ===== Back wall: gaddi + fabric rolls ===== */
+/* ===== Left back wall: gaddi + fabric rolls ===== */
 {const f=F(2.5,D,1,0,0,-1),cw=3.2,ch=.95,rows=7,cols=7,y0=1.62,dp=1.3,w=cols*cw,h=rows*ch;
  fb(f,'back',w/2,y0+h/2,.04,w,h,.08);
  for(let c=0;c<=cols;c++){fb(f,'wood',c*cw,y0+h/2,dp/2,.09,h,dp);fb(f,'gold',c*cw,y0+h/2,dp+.01,.1,h,.02)}
@@ -382,30 +451,33 @@ for(const x of[23.2,26,28.8,31.6])chair(x,19.6,0,1);
  fb(f,'wood',w/2,y0+h+.15,dp/2,w,.3,dp);
  fascia(f,0,w,y0+h+.3,dp,'UNSTITCHED FABRICS','Shirting · Suiting · Dress material');
  reg('RR',fr(f,0,w,0,dp),y0+h,'fabric');
- const gz0=D-dp-6;box('wood',13.5,.6,gz0+3,21,1.2,6);box('gold',13.5,1.12,gz0-.01,21.02,.06,.02);box('gold',13.5,.08,gz0+3,21.04,.16,6.04);
- box('sheet',13.5,1.35,gz0+3,21.2,.3,6.15);box('sheet',13.5,1.05,gz0-.06,21.2,.6,.04);
- for(let i=0;i<7;i++)put('bolster','cylX',4.5+i*3,1.85,D-dp-.45,2.7,.7,.7);
- for(let i=0;i<4;i++)box('cloth',7+i*4.5,1.55,gz0+2.2,2.8,.1,2,pick(PAL.fabric));
- reg('GD',[3,gz0,24,D-dp],1.5,'fabric');
- for(const x of[5.5,9,12.5,16,19.5,23])chair(x,gz0-2.1,0,1)}
+ gaddi(3,24,'GD','fabric');
+ for(const x of[5.5,9,12.5,16,19.5,23])chair(x,D-dp-8.1,0,1)}
+function gaddi(x0,x1,code,zone){const dp=1.3,gz0=D-dp-6,cx=(x0+x1)/2,L=x1-x0;
+ box('wood',cx,.6,gz0+3,L,1.2,6);box('gold',cx,1.12,gz0-.01,L+.02,.06,.02);box('gold',cx,.08,gz0+3,L+.04,.16,6.04);
+ box('sheet',cx,1.35,gz0+3,L+.2,.3,6.15);box('sheet',cx,1.05,gz0-.06,L+.2,.6,.04);
+ const n=Math.floor(L/3);for(let i=0;i<n;i++)put('bolster','cylX',x0+1.5+i*(L-3)/Math.max(1,n-1),1.85,D-dp-.45,2.7,.7,.7);
+ for(let i=0;i<Math.floor(L/4.5);i++)box('cloth',x0+2.5+i*4.5,1.55,gz0+2.2,2.8,.1,2,pick(zone==='fabric'?PAL.fabric:PAL.saree));
+ reg(code,[x0,gz0,x1,D-dp],1.5,zone)}
+
+/* ===== Right back wall: second gaddi with saree + bridal rack, gate to trial rooms ===== */
+{const f=F(BX+.5,D,1,0,0,-1,1.65);rack(f,0,'S6',{h:7,d:1.3,kind:'saree'});rack(f,4,'HD',{h:7,d:1.3});rack(f,8,'S6',{h:7,d:1.3,kind:'bridal'});
+ fascia(f,0,12,7,1.3,'SAREES AND BRIDAL','Opened on the gaddi for families');reg('GR',fr(f,0,12,0,1.3),8.65,'bridal');
+ gaddi(BX+.7,BX+12.3,'GD2','bridal');for(const x of[29.5,33,36.5])chair(x,D-1.3-8.1,0,1)}
 
 /* ===== Right wall: kids + bridal ===== */
 const fR1=F(W,3,0,1,-1,0);wallRun(fR1,['S6','S3H','S6','S3H'],{h:7,kind:'kids',back:'backK',len:2},'kids',{S6:'RK6',S3H:'RK3H'});
 fascia(fR1,0,16,7,2,'KIDS','Boys · Girls · Infants · Party wear');
-const fR2=F(W,20,0,1,-1,0),bm=['S6','BH','LN','BH','S6','BH','LN','BH','S6','BH','LN','S3H'];
-wallRun(fR2,bm,(i,t)=>({kind:'bridal',len:3.2}),'bridal',{S6:'R6',BH:'RBH',LN:'RLN',S3H:'R3H'});
-fascia(fR2,0,48,8,2,'BRIDAL AND WEDDING','Sherwanis · Lehengas · Kurtas · Safas · Mojaris');
-gondola(32,10,true,{len:5,dep:2.5,h:3.5,kind:'kids',code:'GK',zone:'kids'});gondola(36.5,10,true,{len:5,dep:2.5,h:3.5,kind:'kids',code:'GK',zone:'kids'});
+const fR2=F(W,20,0,1,-1,0);
+wallRun(fR2,['S6','BH','LN','BH','S6','BH','LN','BH','S6','BH','LN'],{kind:'bridal',len:3.2},'bridal',{S6:'R6',BH:'RBH',LN:'RLN',S3H:'R3H'});
+fascia(fR2,0,44,8,2,'BRIDAL AND WEDDING','Sherwanis · Lehengas · Kurtas · Safas · Mojaris');
+gondola(32,10,true,{len:5,h:3.5,kind:'kids',code:'GK',zone:'kids'});gondola(36.5,10,true,{len:5,h:3.5,kind:'kids',code:'GK',zone:'kids'});
 
-/* ===== Bridal lounge + trial rooms ===== */
-put('wood','cylY',33,.2,53,4,.4,4);put('gold','cylY',33,.42,53,4.05,.04,4.05);reg('PD',[31,51,35,55],.45,'bridal',null,false);
-for(const[dx,rot]of[[0,0],[-2.05,.55],[2.05,-.55]]){const m=new THREE.Mesh(PG,mats.mirror);m.position.set(33+dx,3.6,-(49.3+(dx?0.55:0)));m.scale.set(2.2,6.2,1);m.rotation.y=rot;scene.add(m);
- const fr2=new THREE.Mesh(GEO.box,mats.gold);fr2.position.copy(m.position);fr2.position.z-=.05;fr2.rotation.y=rot;fr2.scale.set(2.4,6.4,.06);scene.add(fr2)}
-reg('PD',[30.5,48.8,35.5,50],6.8,'bridal','Three-way mirror');
-box('velvet',33.2,.85,60.2,5.5,.9,2.4);box('velvet',33.2,1.9,61.2,5.5,1.6,.45);box('gold',33.2,.12,60.2,5.55,.24,2.45);for(const s of[-1,1])box('velvet',33.2+s*2.6,1.5,60.2,.35,1.3,2.4);
-reg('SF',[30.4,59,36,61.5],2.7,'bridal');
-for(const x0 of[28.3,32.8]){const x1=x0+4.5;box('wood',x0,4,69.2,.25,8,5.6);box('wood',x1,4,69.2,.25,8,5.6);box('wood',(x0+x1)/2,7.9,66.5,4.5,.2,.2);
- box('velvet',(x0+x1)/2,3.95,66.45,4.1,7.6,.06);box('mirror',(x0+x1)/2,3.8,71.6,2,6,.04);reg('TR',[x0-.12,66.4,x1+.12,72],8,'service')}
+/* ===== Try-on podium + mirror (right side, behind the U) ===== */
+put('wood','cylY',35.5,.2,53,4,.4,4);put('gold','cylY',35.5,.2,53,4.06,.36,4.06);put('quartz','cylY',35.5,.41,53,3.94,.03,3.94);reg('PD',[33.5,51,37.5,55],.45,'bridal',null,false);aoExtra.push([35.5,53,2.3]);
+for(const[dx,rot]of[[0,Math.PI],[-2.05,Math.PI-.55],[2.05,Math.PI+.55]]){const m=mirrorAt(35.5+dx,3.6,47.6+(dx?.55:0),2.2,6.2,rot);
+ const n=new THREE.Vector3(Math.sin(rot),0,Math.cos(rot)),fm=new THREE.Mesh(GEO.box,mats.gold);fm.position.copy(m.position).addScaledVector(n,-.05);fm.rotation.y=rot;fm.scale.set(2.4,6.4,.06);fm.castShadow=true;scene.add(fm)}
+reg('PD',[32.7,47.1,38.3,48.6],6.8,'bridal','Three-way mirror');
 
 /* ===== Build instanced meshes ===== */
 {const dm=new THREE.Object3D(),c=new THREE.Color();
@@ -413,37 +485,55 @@ for(const x0 of[28.3,32.8]){const x1=x0+4.5;box('wood',x0,4,69.2,.25,8,5.6);box(
   const im=new THREE.InstancedMesh(GEO[sh],mat,arr.length);
   arr.forEach((a,i)=>{dm.position.set(a[0],a[1],a[2]);dm.scale.set(a[3],a[4],a[5]);dm.updateMatrix();im.setMatrixAt(i,dm.matrix);if(colored)im.setColorAt(i,c.set(a[6]||mats[mn].color))});
   im.instanceMatrix.needsUpdate=true;if(im.instanceColor)im.instanceColor.needsUpdate=true;im.frustumCulled=false;
+  im.castShadow=!NOCAST.has(mn);im.receiveShadow=!['led','glow','clight'].includes(mn);
   (CEIL.has(mn)?ceilG:CUT.has(mn)?cutG:scene).add(im)}}
+// soft contact shadows baked into a floor overlay (cheap ambient occlusion)
+{const px=20,[c,g]=cvs(W*px,D*px);g.shadowColor='rgba(0,0,0,.55)';g.fillStyle='#000';const off=20000;
+ const blot=(x0,z0,x1,z1,blur,a)=>{g.shadowBlur=blur;g.globalAlpha=a;g.shadowOffsetX=off;g.fillRect(x0*px-off,(D-z1)*px,(x1-x0)*px,(z1-z0)*px)};
+ for(const o of FX){if(o.code==='GT'||o.code==='PD'||o.r[3]>D)continue;const[x0,z0,x1,z1]=o.r,e=o.code==='CH'||o.code==='SO'?.1:.2;blot(x0-e,z0-e,x1+e,z1+e,o.code==='CH'?10:18,o.code==='CH'?.45:.7)}
+ blot(0,0,.6,D,16,.5);blot(BX-.8,P0,BX+.8,D,14,.5);blot(0,D-.6,W,D,16,.4);blot(W-.6,0,W,D,16,.5);
+ for(const[x,z,r]of aoExtra){g.shadowBlur=16;g.globalAlpha=.6;g.beginPath();g.arc(x*px-off,(D-z)*px,r*px,0,7);g.fill()}
+ const t=new THREE.CanvasTexture(c);const ao=new THREE.Mesh(new THREE.PlaneGeometry(W,D),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,opacity:.55,polygonOffset:true,polygonOffsetFactor:-2}));
+ ao.rotation.x=-Math.PI/2;ao.position.set(W/2,.02,-D/2);ao.renderOrder=1;scene.add(ao)}
 
 /* ===== Tour ===== */
 const STOPS=[
- {t:'Welcome to the floor',p:[9.5,1.2],l:[17,4.2,50],x:"You are standing at the glass front. The shop is planned as one loop: walk in along the left men's wall, sit at the saree counter in the middle, reach the gaddi at the back, then come out past the bridal wall on the right and the kids corner.",b:["Estimated shell: 44'0\" wide × 72'0\" deep, false ceiling at about 10'6\"",'Left bay about 27 ft wide (coffered ceiling), right bay about 17 ft',"Every rack top stays at 8'0\" so lit section fascia boards run above them"]},
- {t:"Men's wall: the 4 ft rhythm",p:[5.5,4.5],l:[.8,4.4,19],x:"The left wall is the customer's free walk from front to back. Racks alternate exactly as you asked: a 4 ft bay with 6 shelves, then a 4 ft bay with 3 shelves on top and hanging below, and repeat.",b:["R6: 4'0\" × 8'0\" × 2'0\", 6 shelves","R3H: 4'0\" × 8'0\" × 2'0\", rail at 4'8\" + 3 shelves","Walkway in front of the racks: 6'0\" clear","7 bays front, brand wall, 7 bays back"]},
- {t:'Display counters along the walk',p:[12.8,17.5],l:[9.3,2.4,24],x:'Between the walkway and the centre there are three small counters. The customer puts a piece on the quartz top to look at it; below are open shelves facing the walkway for folded stock.',b:["DC: 6'0\" × 2'6\" × 3'0\" high",'2 open shelves under the top','Placed at 11–17 ft, 21–27 ft and 46–52 ft from the front, clear of the billing desk']},
- {t:"Centre gondolas: men's casual",p:[18,16.5],l:[17.5,2.6,8],x:"Low 4'6\" gondolas keep the sight line open from the door to the back wall. One face side-hangs, the other has face-out arms (or two extra shelves); both faces get two shelves at the bottom for folded cloth.",b:["GN: 6'0\" × 3'0\" × 4'6\"","Bottom shelves at 0'4\" and 1'0\"","Side-hang rail at 4'2\"; face-out arms hold 5 pieces each"]},
- {t:'Billing desk and brand wall',p:[10.5,36],l:[0,5.4,36],x:`A very small POS desk sits in the middle of the left walk, so every customer passes it. Behind the cashier the wall carries the backlit "${BRAND}" lettering on fluted walnut, visible from the entrance and from the saree counter.`,b:["BC: 5'0\" × 2'0\" × 3'5\"",'POS monitor, printer, card machine, cash drawer',"BW: 10'0\" × 8'6\" with LED cove; cashier space 2'4\""]},
- {t:"Men's ethnic and formal",p:[5.5,42],l:[.8,4.4,57],x:'The back half of the left wall carries kurtas, blazers, suits and indo-western in the same 6-shelf / hanging rhythm. Hanging drops are longer here for blazers and kurtas.',b:['Same R6 and R3H modules, 7 bays','Third display counter in front for ladies dress material']},
- {t:'The saree U-counter',p:[27,13],l:[27,3.6,30],x:'The U-counter wraps the pillar end of the partition wall. Customers sit outside it on chairs, shopkeepers stand inside the U and pull sarees from the racks fixed on both faces of the partition.',b:["UC: 2'6\" deep × 2'9\" high, white cloth top","Arms 22'6\" long, front 14'0\"","Staff aisle 2'6\"; staff enter from the open back end",'14 customer chairs around it']},
- {t:'Seated view: left saree bay',p:[18.2,33.2],e:4.1,l:[26.5,4.4,33.2],x:"This is the customer's eye level when seated. The partition rack is mostly shelves for folded sarees, with one display bay of open pallus placed right in front of the chairs, exactly as you asked.",b:["RS6: 4'0\" × 8'0\" × 1'6\", 6 shelves",'RSD display bay: velvet back, 3 open sarees on drape rods','Display is centred on the chairs, about 8 ft away across the counter']},
- {t:'Seated view: right saree bay',p:[35.8,37],e:4.1,l:[27.5,4.4,37],x:'The other face of the partition mirrors the left one, with its display bay shifted so both sides of the counter see a different hero saree.',b:['4 bays per face: 3 shelf racks + 1 display','Fascia board SAREES above both faces']},
- {t:'Ladies suits and saree hanger stands',p:[18.5,45.5],l:[19.5,3,53],x:'Behind the U-counter the left bay holds a ladies gondola for suits and kurtis and two saree hanger stands, where sarees hang on hangers with their borders showing.',b:["SS: 6'0\" × 2'0\" × 6'2\", about 25 sarees per side","GN (ladies): 6'0\" × 3'0\" × 4'6\"",'3\'6" aisle between the two stands']},
- {t:'The gaddi and fabric roll wall',p:[14,59.2],l:[14,4.6,72],x:"The traditional gaddi runs along the back wall. The roll rack starts just above the gaddi so the shopkeeper can pull shirting and suiting rolls while seated. Chairs face the gaddi for customers.",b:["GD: 21'0\" × 6'0\" × 1'6\" high",'RR: 7 × 7 pigeonholes, each 3\'2" × 11" for 3 ft rolls',"Rack from 1'7\" to 8'3\", fascia above",'6 customer chairs in front']},
- {t:'Bridal and wedding wall',p:[38.6,21],l:[43,4.6,47],x:'The right wall is the bridal section: long-hang bays for sherwanis and kurtas with safas on top and mojaris on a glass shelf below, broken up by backlit lehenga niches with mannequins.',b:["RBH: rail at 6'8\", 4'3\" drop","RLN: backlit niche + mannequin (3 on this wall)",'R6 bays for folded kurta sets','12 bays over 48 ft']},
- {t:'Bridal try-on lounge and trial rooms',p:[39,46],l:[31.5,3.5,58],x:'At the back of the right bay a raised podium faces a three-way mirror, with a sofa for the family. Two trial rooms sit beside it, next to the existing back door.',b:["Podium 4'0\" round × 0'5\"","Trial rooms 4'6\" × 5'6\" each",'Existing back door kept clear']},
- {t:'Kids corner',p:[35,21],l:[37,2.6,7],x:'The front of the right bay is for kids: 7 ft racks on the right wall and two low 3\'6" gondolas, near the entrance so families with children do not have to cross the shop.',b:["RK6 / RK3H: 4'0\" × 7'0\" × 2'0\"","GK: 5'0\" × 2'6\" × 3'6\""]},
- {t:'Dollhouse: the whole shop',doll:true,x:'The ceiling is lifted off so you can see every fixture at once. Drag to orbit, scroll or pinch to zoom, and click any spot on the floor to drop in and walk from there.',b:['Open Plan and schedule for the dimensioned drawing and the list of every fixture to give the architect']}
+ {t:'The shop from the street',p:[20,-14.5],l:[20,5.2,10],x:"The glass front with the backlit NAVIN VASTRALYA board above. Window statues face the street; behind them you can already see the guest sofas and the saree counter. Walk in through either door.",b:['Two entrance doors: left side and right side','Window statues: 3 on the left, 2 on the right']},
+ {t:'Window statues',p:[11,-4.5],l:[19,4.2,3],x:'Mannequins in a saree, a lehenga and a sherwani on walnut plinths right behind the glass, so the street sees the wedding collection first.',b:['MQ plinths about 9\'4" and 5\'4" long × 2\'10" deep','Keep 3 ft behind the plinths for the guest lounge']},
+ {t:'Welcome inside',p:[8,1.8],l:[16,4.2,48],x:"Standing just inside the left door. The left wall is the customer's free walk from front to back; the low showcase row in the middle keeps the view open to the gaddi at the back.",b:["Left side 26'0\" wide (as you measured)","Partition wall runs from the pillar all the way to the back wall: no passage at the back",'Right side reached from the open front in front of the pillar']},
+ {t:'Guest lounge',p:[9.2,4.8],l:[18.7,2.4,12],x:'After the statues and before the U-counter: three two-seater sofas in a U around a centre table on a rug, for families to sit and wait while sarees are shown.',b:["3 sofas, 5'0\" × 2'7\" each","Centre table 3'6\" × 2'2\"","Rug 12' × 10'",'About 4 ft clear between the back sofa and the U-counter']},
+ {t:"Men's wall: the 4 ft rhythm",p:[4.5,5.5],l:[.8,4.4,15],x:'Racks alternate exactly as you asked: a 4 ft bay with 6 shelves, then a 4 ft bay with 3 shelves on top and hanging below, and repeat.',b:["R6: 4'0\" × 8'0\" × 2'0\", 6 shelves","R3H: rail at 4'8\" + 3 shelves","Walkway in front: 5'0\" clear"]},
+ {t:'Pillars with mirrors',p:[8.6,19],l:[2,4.4,19],x:"The racks stop on both sides of each left-wall pillar. Each pillar is boxed in walnut flush with the racks and carries a full-length mirror, so customers can hold a shirt up and see themselves without walking to the trial room.",b:['3 pillars, at about 19 ft, 37 ft and 55 ft from the front (site-check)',"Mirror 1'3\" × 6'6\" with gold frame and LED above"]},
+ {t:'Display counters and the showcase row',p:[9.7,16.5],l:[11,2.6,30],x:'Along the walkway: small counters with a quartz top to lay a piece out and open shelves below. Beside them, the centre showcase row of low hanging gondolas runs down the middle of the left side.',b:["DC: 6'0\" × 2'3\" × 3'0\" (3 counters)","Showcase row: 5 gondolas, 6'0\" × 2'6\" × 4'6\", 2 ft gaps",'Aisles about 2\'9" on both sides of the row']},
+ {t:'Inside the showcase row',p:[16,19],l:[13.25,2.8,34],x:"One face of each gondola side-hangs on a rail, the other shows face-out pieces on arms (or two more shelves). Both faces have two shelves at the bottom for folded cloth.",b:["Rail at 4'2\"; bottom shelves at 0'4\" and 1'0\"",'Casual, jeans, formal, ethnic, then ladies from front to back']},
+ {t:'Billing desk and brand wall',p:[10.5,45.75],l:[0,5.4,45.75],x:`The small POS desk sits between two pillars in the middle of the left walk, so every customer passes it. The backlit "${BRAND}" lettering on fluted walnut sits behind the cashier.`,b:["BC: 5'0\" × 2'0\" × 3'5\"","BW: 8'0\" × 8'6\" with LED cove"]},
+ {t:'The saree U-counter',p:[26.5,8],l:[26.5,3.6,28],x:'From the guest lounge you face the front of the U. Customers sit outside on the arms; shopkeepers stand inside and pull sarees from racks on both faces of the partition.',b:["UC: 2'6\" deep × 2'9\" high, white cloth top","Arms 22'6\", front 11'6\", staff aisle 2'6\"",'10 customer chairs']},
+ {t:'Seated view: left saree bay',p:[17.7,31.5],e:4.1,l:[26,4.4,31],x:"The customer's eye level when seated. Mostly shelves of folded sarees, with one display bay of open pallus straight in front of the chairs.",b:["RS6: 4'0\" × 8'0\" × 1'6\"",'RSD display bay: velvet back, 3 open sarees']},
+ {t:'Seated view: right saree bay',p:[35.3,35],e:4.1,l:[27,4.4,35],x:'The other face mirrors it, with its display bay shifted so the two sides show different hero sarees.',b:['4 bays per face: 3 shelf racks + 1 display']},
+ {t:"Women's racks and saree stands",p:[15.8,43.5],l:[24,4,53],x:'Behind the U on the left, the partition carries ladies suits and kurtis in the same 6-shelf / hanging rhythm, with two saree hanger stands in front.',b:["5 bays (R6 / R3H) over 20 ft","SS: 6'0\" × 2'0\" × 6'2\", about 25 sarees per side"]},
+ {t:'Left gaddi and fabric rolls',p:[14,59.2],l:[14,4.6,72],x:'The traditional gaddi along the back wall of the left side, with the roll rack starting just above it so the shopkeeper can pull rolls while seated.',b:["GD: 21'0\" × 6'0\" × 1'6\"",'RR: 7 × 7 pigeonholes for 3 ft rolls','6 customer chairs']},
+ {t:'Bridal and wedding wall',p:[38.6,21],l:[43,4.6,47],x:'The right wall: long-hang bays for sherwanis and kurtas with safas on top and mojaris below, broken up by backlit lehenga niches with mannequins.',b:["RBH: rail at 6'8\"",'RLN: 3 lehenga niches','11 bays over 44 ft']},
+ {t:"Women's ethnic and try-on podium",p:[39,59],l:[33,3.6,48],x:"Behind the U on the right side, the partition carries lehengas, gowns and party wear. A raised podium faces a three-way mirror in the middle of the aisle.",b:["Podium 4'0\" round",'Partition bays: R6, long-hang, lehenga niche, R3H']},
+ {t:'Right gaddi: sarees and bridal',p:[33,58.5],l:[33,4.5,72],x:'A second gaddi on the back wall of the right side, as on the left. Families sit on the chairs while sarees and bridal pieces are opened on the gaddi; the rack above holds sarees, three lehengas on display and bridal sets.',b:["GD2: 11'8\" × 6'0\" × 1'6\"","GR rack: 12'0\" × 7'0\", from 1'8\" up",'3 customer chairs']},
+ {t:'Gate to the trial rooms',p:[40.6,64.6],l:[41.75,4,78],x:'The existing gate in the back right corner stays clear. Through it, the back room holds two trial rooms with mirrors and curtains.',b:["Gate about 3'6\" wide",'Two cubicles about 4\'0" × 4\'6" (back room size to confirm)']},
+ {t:'Trial rooms',p:[41.8,72.6],l:[38,4,78],x:'Inside the back room: two curtained cubicles with full-length mirrors and hooks.',b:["TR: 4'0\" × 4'6\" × 7'6\""]},
+ {t:'Kids corner',p:[37.5,20],l:[37,2.6,7],x:"The front of the right side is for kids: 7 ft racks on the right wall and two low 3'6\" gondolas, near the right door so families don't cross the shop.",b:["RK6 / RK3H: 4'0\" × 7'0\" × 2'0\"","GK: 5'0\" × 2'6\" × 3'6\""]},
+ {t:'Dollhouse: the whole shop',doll:true,x:'The ceiling is lifted off so you can see every fixture at once. Drag to orbit, scroll or pinch to zoom toward the pointer, double-click to centre on a spot, and click the floor to drop in and walk from there.',b:['Open Plan and schedule for the dimensioned drawing and the list of every fixture']}
 ];
-const LABELS=[["Men's wear",[1.5,9.4,17],1],['Billing and brand wall',[1,9.6,36],4],["Men's ethnic and formal",[1.5,9.4,55],5],['Display counters',[9.2,3.8,14],2],["Men's casual gondolas",[18,5.6,9],3],['Saree U-counter',[27,3.6,22.5],6],['Ladies suits and saree stands',[19,7,52.5],9],['Gaddi and fabric rolls',[14,9.7,70],10],['Bridal and wedding',[43,9.4,44],11],['Bridal try-on lounge',[33,6.8,55],12],['Trial rooms',[33,8.6,69],12],['Kids',[37,5,10],13],['Entrance',[12,7,.5],0]];
+const LABELS=[["Men's casual",[1.5,9.4,10],4],['Pillar mirrors',[2,8.8,37],5],["Men's formal",[1.5,9.4,28],4],['Billing and brand wall',[1,9.6,45.75],8],["Men's ethnic",[1.5,9.4,62],4],['Display counters',[8.1,3.8,25],6],['Showcase row',[13.25,5.6,38],7],['Guest lounge',[18.7,3.4,10.6],3],['Window statues',[19,6.6,3],1],['Saree U-counter',[26.5,3.6,19.6],9],['Ladies suits and kurtis',[23,9.4,53],12],['Gaddi and fabric rolls',[14,9.7,70],13],['Bridal and wedding',[43,9.4,42],14],["Women's ethnic",[29,9.4,51],15],['Try-on podium',[35.5,2.4,53],15],['Right gaddi',[33,9.5,70],16],['Gate to trial rooms',[41.75,7.8,72],17],['Kids',[37,5,10],19],['Entrance',[8.2,7,-.6],0]];
 
 /* ===== Camera state ===== */
-const S={x:12,z:2,yaw:0,pitch:0,eye:5.3,eyeT:5.3};let tween=null,mode='tour',cur=0;
+let eyePref=5.3;
+const S={x:8,z:1.8,yaw:0,pitch:0,eye:5.3,eyeT:5.3};let tween=null,mode='tour',cur=0;
 const look=(p,l,e=5.3)=>{const dx=l[0]-p[0],dz=l[2]-p[1];return{x:p[0],z:p[1],yaw:Math.atan2(dx,dz),pitch:Math.atan2(l[1]-e,Math.hypot(dx,dz)),eye:e}};
 function applyCam(){const cp=Math.cos(S.pitch);camera.position.set(S.x,S.eye,-S.z);camera.lookAt(S.x+Math.sin(S.yaw)*cp,S.eye+Math.sin(S.pitch),-(S.z+Math.cos(S.yaw)*cp))}
-function moveTo(to,dur=1.8){let dy=to.yaw-S.yaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));tween={a:{...S},b:{...to,yaw:S.yaw+dy},t:0,dur};S.eyeT=to.eye}
-const controls=new OrbitControls(camera,canvas);controls.enabled=false;controls.enableDamping=true;controls.target.set(W/2,0,-D/2);controls.maxPolarAngle=Math.PI*.48;controls.minDistance=15;controls.maxDistance=140;
+function moveTo(to,dur=1.8){let dy=to.yaw-S.yaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));tween={a:{...S},b:{...to,yaw:S.yaw+dy},t:0,dur};S.eyeT=to.eye;setEyeBtn(to.eye)}
+const controls=new OrbitControls(camera,canvas);controls.enabled=false;controls.enableDamping=true;controls.target.set(W/2,0,-DT/2);controls.maxPolarAngle=Math.PI*.48;controls.minDistance=6;controls.maxDistance=150;controls.zoomToCursor=true;
 
 /* ===== UI ===== */
 const dots=$('dots');dots.innerHTML=STOPS.map((s,i)=>`<button data-i="${i}" aria-label="Stop ${i+1}: ${s.t}">${i+1}</button>`).join('');
+$('goto').insertAdjacentHTML('beforeend',STOPS.map((s,i)=>`<option value="${i}">${i+1}. ${s.t}</option>`).join(''));
+$('goto').onchange=e=>{const v=e.target.value;if(v!==''){stopPlay();if(!$('plan').hidden)closePlan();showStop(+v)}e.target.value=''};
 function showStop(i){cur=(i+STOPS.length)%STOPS.length;const s=STOPS[cur];$('sn').textContent=`Stop ${cur+1} of ${STOPS.length}`;$('st').textContent=s.t;$('sx').textContent=s.x;$('sl').innerHTML=s.b.map(b=>`<li>${b}</li>`).join('');
  [...dots.children].forEach((b,k)=>b.classList.toggle('on',k===cur));
  if(s.doll){setMode('doll',true)}else{if(mode!=='tour')setMode('tour',true);moveTo(look(s.p,s.l,s.e||5.3))}}
@@ -451,65 +541,79 @@ dots.onclick=e=>{const b=e.target.closest('button');if(b){stopPlay();showStop(+b
 $('next').onclick=()=>{stopPlay();showStop(cur+1)};$('prev').onclick=()=>{stopPlay();showStop(cur-1)};
 let playT=null;function stopPlay(){clearInterval(playT);playT=null;$('play').textContent='Play tour'}
 $('play').onclick=()=>{if(playT)return stopPlay();$('play').textContent='Pause';showStop(cur+1);playT=setInterval(()=>{cur===STOPS.length-1?stopPlay():showStop(cur+1)},8000)};
-const doll={pos:new THREE.Vector3(W/2+6,58,22),tgt:new THREE.Vector3(W/2,0,-D/2)};
+const doll={pos:new THREE.Vector3(W/2+6,62,24),tgt:new THREE.Vector3(W/2,0,-DT/2)};
 function setMode(m,fromStop){if(m==='plan'){openPlan();return}
  if(mode==='doll'&&m!=='doll'){doll.pos.copy(camera.position);doll.tgt.copy(controls.target)}
  mode=m;document.querySelectorAll('#modes [data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
- $('stop').hidden=m!=='tour';$('help').hidden=m==='tour';$('mini').hidden=m==='doll';
+ $('stop').hidden=m!=='tour';$('help').hidden=m==='tour';$('side').hidden=m==='doll';
  ceilG.visible=cutG.visible=m!=='doll';controls.enabled=m==='doll';
- $('help').textContent=m==='doll'?'Drag to orbit · scroll or pinch to zoom · click the floor to walk from that spot · click any fixture for its spec':'Drag to look around · W A S D or arrow keys to walk · click the floor to walk there · click any rack for its size and spec';
+ $('help').textContent=m==='doll'?'Drag to orbit · scroll or pinch to zoom toward the pointer · double-click to centre · click the floor to walk from that spot':'Drag to look around · W A S D or arrow keys to walk · scroll to move forward · click the floor to walk there · click any rack for its spec';
  if(m==='doll'){tween=null;camera.position.copy(doll.pos);controls.target.copy(doll.tgt);controls.update()}else applyCam();
  if(m==='tour'&&!fromStop)showStop(cur);if(m!=='tour')stopPlay()}
 document.querySelectorAll('#modes [data-m]').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
 let showLbl=true;$('lbl').onclick=()=>{showLbl=!showLbl;$('lbl').setAttribute('aria-pressed',showLbl);$('lbl').classList.toggle('on',showLbl)};$('lbl').classList.add('on');
+function setHQ(v){HQ=v;try{localStorage.setItem('nv-hq',v?'1':'0')}catch(e){}renderer.shadowMap.enabled=v;sun.castShadow=v;scene.traverse(o=>{if(o.material){(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>m.needsUpdate=true)}});$('hq').classList.toggle('on',v);$('hq').setAttribute('aria-pressed',v)}
+$('hq').onclick=()=>setHQ(!HQ);$('hq').classList.toggle('on',HQ);$('hq').setAttribute('aria-pressed',HQ);
+function setEyeBtn(e){document.querySelectorAll('#eye button').forEach(b=>b.classList.toggle('on',Math.abs(+b.dataset.e-e)<.05))}
+document.querySelectorAll('#eye button').forEach(b=>b.onclick=()=>{eyePref=+b.dataset.e;S.eyeT=eyePref;setEyeBtn(eyePref)});
+$('mapb').onclick=()=>{$('mapw').classList.toggle('big');$('mapb').textContent=$('mapw').classList.contains('big')?'Smaller map':'Bigger map';mbg=null};
 const lblBox=$('labels');lblBox.innerHTML=LABELS.map((l,i)=>`<button data-i="${i}">${l[0]}</button>`).join('');
 const lblEls=[...lblBox.children];lblBox.onclick=e=>{const b=e.target.closest('button');if(!b)return;stopPlay();showStop(LABELS[+b.dataset.i][2])};
 function fmt(ft){let f=Math.floor(ft+1e-6),i=Math.round((ft-f)*12);if(i===12){f++;i=0}return`${f}'${i}"`}
 function showCard(o){$('card').hidden=false;$('ct').textContent=ZONES[o.zone][0];$('ct').style.background=ZONES[o.zone][1];$('cn').textContent=`${o.code} · ${o.label}`;$('cs').textContent=T[o.code].s;$('cp').textContent=T[o.code].p;
- const[x0,z0,x1,z1]=o.r;$('cl').textContent=`Position: ${fmt(x0)} to ${fmt(x1)} from the left wall, ${fmt(z0)} to ${fmt(z1)} from the front glass.`}
+ const[x0,z0,x1,z1]=o.r;$('cl').textContent=`Position: ${fmt(Math.max(0,x0))} to ${fmt(x1)} from the left wall, ${fmt(Math.max(0,z0))} to ${fmt(z1)} from the front glass.`}
 $('cx').onclick=()=>$('card').hidden=true;
 
+/* ===== Walkable areas + collision ===== */
+const R=.85;
+const REG=[[R,R,W-R,D-R],[GX0+R,D-1.5,GX1-R,D+1.5],[36+R,D+.3,44-R,DT-R],[-8,-16,W+8,-.6-R],[5.5+R,-1.8,11-R,1.8],[33+R,-1.8,38.5-R,1.8]];
+const inReg=(x,z)=>REG.some(r=>x>=r[0]&&x<=r[2]&&z>=r[1]&&z<=r[3]);
+const blocked=(x,z)=>!inReg(x,z)||solids.some(r=>x>r[0]-R&&x<r[2]+R&&z>r[1]-R&&z<r[3]+R);
+function tryMove(dx,dz){const free=blocked(S.x,S.z);if(free||!blocked(S.x+dx,S.z))S.x+=dx;if(free||!blocked(S.x,S.z+dz))S.z+=dz;S.eyeT=eyePref}
+
 /* ===== Input ===== */
-const keys={};addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('#plan'))return;keys[e.key.toLowerCase()]=1;if(e.key==='Escape'){$('card').hidden=true;if(!$('plan').hidden)closePlan()}});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=0);
+const keys={};addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('#plan,select'))return;keys[e.key.toLowerCase()]=1;if(e.key==='Escape'){$('card').hidden=true;if(!$('plan').hidden)closePlan()}});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=0);addEventListener('blur',()=>{for(const k in keys)keys[k]=0});
 const padK={};document.querySelectorAll('#pad button').forEach(b=>{const on=v=>e=>{e.preventDefault();padK[b.dataset.k]=v};b.addEventListener('pointerdown',on(1));for(const ev of['pointerup','pointerleave','pointercancel'])b.addEventListener(ev,on(0))});
 let drag=null;const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
+const pickAt=e=>{ndc.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(ndc,camera);return{fh:ray.intersectObjects(floors)[0],hh:ray.intersectObjects(hits)[0]}};
 canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,moved:false};if(mode!=='doll')canvas.setPointerCapture(e.pointerId)});
 canvas.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>5)drag.moved=true;
- if(mode!=='doll'&&drag.moved){tween=null;S.yaw+=dx*.0045;S.pitch=Math.max(-1.2,Math.min(1.2,S.pitch+dy*.0035));if(playT)stopPlay()}});
-canvas.addEventListener('pointerup',e=>{const d=drag;drag=null;if(!d||d.moved)return;
- ndc.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(ndc,camera);
- const fh=ray.intersectObject(floor)[0],hh=ray.intersectObjects(hits)[0];
+ if(mode!=='doll'&&drag.moved){tween=null;S.yaw+=dx*.0045;S.pitch=Math.max(-1.3,Math.min(1.3,S.pitch+dy*.0035));if(playT)stopPlay()}});
+canvas.addEventListener('pointerup',e=>{const d=drag;drag=null;if(!d||d.moved)return;const{fh,hh}=pickAt(e);
  if(hh&&(!fh||hh.distance<fh.distance+.01)){showCard(hh.object.userData);return}
- if(fh){const x=fh.point.x,z=-fh.point.z;if(mode==='doll'){S.x=x;S.z=z;S.yaw=Math.atan2(W/2-x,D/2-z);S.pitch=-.05;S.eye=S.eyeT=5.3;setMode('walk')}else{const tx=Math.max(1,Math.min(W-1,x)),tz=Math.max(1,Math.min(D-1,z));moveTo({x:tx,z:tz,yaw:Math.atan2(tx-S.x,tz-S.z),pitch:-.08,eye:5.3},Math.min(2.5,.4+Math.hypot(tx-S.x,tz-S.z)/9))}}});
-canvas.addEventListener('wheel',e=>{if(mode==='doll')return;e.preventDefault();tween=null;tryMove(Math.sin(S.yaw)*-e.deltaY*.01,Math.cos(S.yaw)*-e.deltaY*.01)},{passive:false});
-const R=.85;const blocked=(x,z)=>x<R||x>W-R||z<R||z>D-R||solids.some(r=>x>r[0]-R&&x<r[2]+R&&z>r[1]-R&&z<r[3]+R);
-function tryMove(dx,dz){const free=blocked(S.x,S.z);if(free||!blocked(S.x+dx,S.z))S.x+=dx;if(free||!blocked(S.x,S.z+dz))S.z+=dz;S.x=Math.max(.6,Math.min(W-.6,S.x));S.z=Math.max(.6,Math.min(D-.6,S.z));S.eyeT=5.3}
+ if(fh){const x=fh.point.x,z=-fh.point.z;if(!inReg(x,z))return;if(mode==='doll'){S.x=x;S.z=z;S.yaw=Math.atan2(W/2-x,D/2-z);S.pitch=-.05;S.eye=S.eyeT=eyePref=5.3;setEyeBtn(5.3);setMode('walk')}else{moveTo({x,z,yaw:Math.atan2(x-S.x,z-S.z),pitch:-.08,eye:eyePref},Math.min(2.5,.4+Math.hypot(x-S.x,z-S.z)/9))}}});
+canvas.addEventListener('dblclick',e=>{if(mode!=='doll')return;const{fh}=pickAt(e);if(fh)controls.target.copy(fh.point)});
+canvas.addEventListener('wheel',e=>{if(mode==='doll')return;e.preventDefault();tween=null;const s=-e.deltaY*.012;tryMove(Math.sin(S.yaw)*s,Math.cos(S.yaw)*s)},{passive:false});
 
 /* ===== Minimap ===== */
-const mini=$('mini'),mg=mini.getContext('2d');let mbg=null;
-function drawMiniBg(){const w=mini.clientWidth,h=mini.clientHeight,dp=Math.min(devicePixelRatio,2);mini.width=w*dp;mini.height=h*dp;const s=Math.min(w/(W+2),h/(D+2))*dp;mbg={s,ox:(mini.width-W*s)/2,oy:(mini.height-D*s)/2};
- const c=document.createElement('canvas');c.width=mini.width;c.height=mini.height;const g=c.getContext('2d');g.fillStyle='#f3eee6';g.fillRect(mbg.ox,mbg.oy,W*s,D*s);
- for(const o of FX){const[x0,z0,x1,z1]=o.r;g.fillStyle=ZONES[o.zone][1];g.fillRect(mbg.ox+x0*s,mbg.oy+(D-z1)*s,(x1-x0)*s,(z1-z0)*s)}
- g.fillStyle='#555';g.fillRect(mbg.ox+(BX-.5)*s,mbg.oy+(D-P1)*s,s,(P1-P0)*s);mbg.c=c}
-function drawMini(){if(!mbg)drawMiniBg();const{s,ox,oy}=mbg;mg.clearRect(0,0,mini.width,mini.height);mg.drawImage(mbg.c,0,0);
- const px=ox+S.x*s,py=oy+(D-S.z)*s,a=Math.atan2(-Math.cos(S.yaw),Math.sin(S.yaw));mg.fillStyle='rgba(216,178,90,.35)';mg.beginPath();mg.moveTo(px,py);mg.arc(px,py,14*s,a-.55,a+.55);mg.fill();
+const mini=$('mini'),mg=mini.getContext('2d');let mbg=null;const Z0=-3;
+function drawMiniBg(){const w=mini.clientWidth,h=mini.clientHeight,dp=Math.min(devicePixelRatio,2);if(!w)return;mini.width=w*dp;mini.height=h*dp;const s=Math.min(w/(W+2),h/(DT-Z0+1))*dp;mbg={s,ox:(mini.width-W*s)/2,oy:(mini.height-(DT-Z0)*s)/2};
+ const c=document.createElement('canvas');c.width=mini.width;c.height=mini.height;const g=c.getContext('2d'),Y=z=>mbg.oy+(DT-z)*s;
+ g.fillStyle='#f3eee6';g.fillRect(mbg.ox,Y(D),W*s,D*s);g.fillRect(mbg.ox+36*s,Y(DT),8*s,AD*s);g.fillStyle='#8a817a';g.fillRect(mbg.ox-s,Y(0),(W+2)*s,-Z0*s);
+ for(const o of FX){const[x0,z0,x1,z1]=o.r;g.fillStyle=ZONES[o.zone][1];g.fillRect(mbg.ox+x0*s,Y(z1),(x1-x0)*s,(z1-z0)*s)}
+ g.fillStyle='#555';g.fillRect(mbg.ox+(BX-.5)*s,Y(D),s,(D-P0)*s);mbg.c=c;mbg.Y=Y}
+function drawMini(){if(!mbg)drawMiniBg();if(!mbg)return;const{s,ox,Y}=mbg;mg.clearRect(0,0,mini.width,mini.height);mg.drawImage(mbg.c,0,0);
+ const px=ox+S.x*s,py=Y(Math.max(Z0,S.z)),a=Math.atan2(-Math.cos(S.yaw),Math.sin(S.yaw));mg.fillStyle='rgba(216,178,90,.4)';mg.beginPath();mg.moveTo(px,py);mg.arc(px,py,14*s,a-.55,a+.55);mg.fill();
  mg.fillStyle='#d8b25a';mg.strokeStyle='#2a0c14';mg.lineWidth=2;mg.beginPath();mg.arc(px,py,Math.max(4,1*s),0,7);mg.fill();mg.stroke()}
-mini.onclick=e=>{if(!mbg)return;const r=mini.getBoundingClientRect(),dp=mini.width/r.width,x=((e.clientX-r.left)*dp-mbg.ox)/mbg.s,z=D-((e.clientY-r.top)*dp-mbg.oy)/mbg.s;if(x<0||x>W||z<0||z>D)return;moveTo({x,z,yaw:S.yaw,pitch:S.pitch,eye:5.3},1.2)};
+mini.onclick=e=>{if(!mbg)return;const r=mini.getBoundingClientRect(),dp=mini.width/r.width,x=((e.clientX-r.left)*dp-mbg.ox)/mbg.s,z=DT-((e.clientY-r.top)*dp-mbg.oy)/mbg.s;if(!inReg(x,z))return;moveTo({x,z,yaw:S.yaw,pitch:S.pitch,eye:eyePref},1.2)};
 
 /* ===== Plan + schedule ===== */
 function planSVG(){const y=z=>D-z,o=[];
- o.push(`<svg viewBox="-7 -6 58 86" role="img" aria-label="Dimensioned floor plan"><rect x="0" y="0" width="${W}" height="${D}" fill="light-dark(#fff,#24141a)" stroke="currentColor" stroke-width=".5"/>`);
- o.push(`<rect x="${BX-.5}" y="${y(P1)}" width="1" height="${P1-P0}" fill="currentColor"/>`);for(const z of[8,58])o.push(`<rect x="${BX-.8}" y="${y(z+.8)}" width="1.6" height="1.6" fill="currentColor"/>`);
- o.push(`<path d="M5 ${y(1)} L5 ${y(62)} M5 ${y(62)} L26 ${y(62)} M39.5 ${y(64)} L39.5 ${y(2)}" stroke="#d8a23a" stroke-width=".35" stroke-dasharray="1 .8" fill="none"/>`);
- for(const f of FX){const[x0,z0,x1,z1]=f.r,c=ZONES[f.zone][1];o.push(`<rect x="${x0}" y="${y(z1)}" width="${x1-x0}" height="${z1-z0}" fill="${c}" fill-opacity=".28" stroke="${c}" stroke-width=".12"/>`);
-  if((x1-x0)*(z1-z0)>3.5&&f.code!=='CH')o.push(`<text x="${(x0+x1)/2}" y="${y((z0+z1)/2)+.3}" font-size="${Math.min(.95,(x1-x0)/2.6,(z1-z0)/1.3)}" text-anchor="middle" fill="currentColor" font-weight="800">${f.code}</text>`)}
- const dim=(x0,y0,x1,y1,t,v)=>o.push(`<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="currentColor" stroke-width=".12" marker-start="url(#a)" marker-end="url(#a)"/><text x="${(x0+x1)/2+(v?.6:0)}" y="${(y0+y1)/2-(v?0:.5)}" font-size="1.1" text-anchor="${v?'start':'middle'}" fill="currentColor">${t}</text>`);
+ o.push(`<svg viewBox="-7 -13 58 93" role="img" aria-label="Dimensioned floor plan"><rect x="0" y="0" width="${W}" height="${D}" fill="light-dark(#fff,#24141a)" stroke="currentColor" stroke-width=".5"/><rect x="36" y="${y(DT)}" width="8" height="${AD}" fill="light-dark(#fff,#24141a)" stroke="currentColor" stroke-width=".4" stroke-dasharray="1 .6"/>`);
+ o.push(`<rect x="${GX0}" y="-.4" width="${GX1-GX0}" height=".8" fill="light-dark(#fff,#24141a)"/>`);
+ o.push(`<rect x="${BX-.5}" y="${y(D)}" width="1" height="${D-P0}" fill="currentColor"/>`);for(const z of PIL)o.push(`<rect x="0" y="${y(z+.75)}" width="1" height="1.5" fill="currentColor"/>`);
+ o.push(`<path d="M8 ${y(-1)} L5 ${y(3)} L5 ${y(61)} L25 ${y(61)} M27.5 ${y(18)} L39.5 ${y(18)} L39.5 ${y(70)} L41.7 ${y(76)} M39.5 ${y(18)} L36 ${y(-1)}" stroke="#d8a23a" stroke-width=".35" stroke-dasharray="1 .8" fill="none"/>`);
+ for(const f of FX){const[x0,z0,x1,z1]=f.r,c=ZONES[f.zone][1];o.push(`<rect x="${x0}" y="${y(z1)}" width="${Math.max(.2,x1-x0)}" height="${Math.max(.2,z1-z0)}" fill="${c}" fill-opacity=".28" stroke="${c}" stroke-width=".12"/>`);
+  if((x1-x0)*(z1-z0)>3.5&&!['CH','GT'].includes(f.code))o.push(`<text x="${(x0+x1)/2}" y="${y((z0+z1)/2)+.3}" font-size="${Math.min(.95,(x1-x0)/2.6,(z1-z0)/1.3)}" text-anchor="middle" fill="currentColor" font-weight="800">${f.code}</text>`)}
+ const dim=(x0,y0,x1,y1,t,v)=>o.push(`<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="currentColor" stroke-width=".12" marker-start="url(#a)" marker-end="url(#a)"/><text x="${(x0+x1)/2+(v?.6:0)}" y="${(y0+y1)/2-(v?0:.5)}" font-size="1.05" text-anchor="${v?'start':'middle'}" fill="currentColor">${t}</text>`);
  o.push(`<defs><marker id="a" viewBox="0 0 4 4" refX="2" refY="2" markerWidth="3" markerHeight="3" orient="auto"><circle cx="2" cy="2" r="1.4" fill="currentColor"/></marker></defs>`);
- dim(0,-2.5,W,-2.5,`${fmt(W)} (estimated)`);dim(-2.6,0,-2.6,D,'',true);o.push(`<text x="-3.6" y="${D/2}" font-size="1.1" fill="currentColor" transform="rotate(-90 -3.6 ${D/2})" text-anchor="middle">${fmt(D)} (estimated)</text>`);
- dim(2,y(20),8,y(20),"6'0\" walk");dim(37,y(33),42,y(33),"5'0\" walk");dim(22.5,y(30),25,y(30),"2'6\"");dim(14,y(46),14,y(49.5),"3'6\"",true);
- o.push(`<text x="${W/2}" y="${D+2.6}" font-size="1.4" text-anchor="middle" fill="currentColor" font-weight="800">ENTRANCE (glass front)</text>`);
- o.push(`<text x="41" y="${y(71.2)}" font-size=".8" text-anchor="middle" fill="currentColor">existing door</text><text x="${W/2}" y="-4.3" font-size="1.1" text-anchor="middle" fill="currentColor">Back wall · gaddi</text>`);
- o.push(`<text x="5.6" y="${y(5)}" font-size=".85" fill="#b27a12">customer walk</text></svg>`);return o.join('')}
+ dim(0,y(-2.6),26,y(-2.6),"26'0\" (measured)");dim(27,y(-2.6),W,y(-2.6),"17'0\" (est.)");dim(-2.6,0,-2.6,D,'',true);o.push(`<text x="-3.7" y="${D/2}" font-size="1.05" fill="currentColor" transform="rotate(-90 -3.7 ${D/2})" text-anchor="middle">${fmt(D)} (estimated)</text>`);
+ dim(2,y(14),7,y(14),"5'0\" walk");dim(36,y(31),42,y(31),"6'0\" walk");dim(22,y(30),24.5,y(30),"2'6\"");
+ o.push(`<text x="${W/2}" y="${D+4.2}" font-size="1.3" text-anchor="middle" fill="currentColor" font-weight="800">ENTRANCE (glass front, 2 doors)</text>`);
+ o.push(`<text x="40" y="${y(DT)-1}" font-size=".9" text-anchor="middle" fill="currentColor">back room with trial rooms (size to confirm)</text><text x="41.75" y="${y(D)+1.6}" font-size=".8" text-anchor="middle" fill="currentColor">gate</text>`);
+ o.push(`<text x="13" y="${y(D)-1}" font-size=".95" text-anchor="middle" fill="currentColor">back wall: gaddi 1</text><text x="31" y="${y(D)-1}" font-size=".95" text-anchor="middle" fill="currentColor">gaddi 2</text>`);
+ o.push(`<text x="27.9" y="${y(62)}" font-size=".8" fill="currentColor" transform="rotate(-90 27.9 ${y(62)})">partition wall to back, no passage</text>`);
+ o.push(`<text x="5.6" y="${y(5.5)}" font-size=".85" fill="#b27a12">customer walk</text></svg>`);return o.join('')}
 function schedule(){const g={};for(const f of FX){(g[f.code]||={q:0,z:new Set()}).q++;g[f.code].z.add(ZONES[f.zone][0])}
  return Object.keys(T).filter(k=>g[k]).map(k=>({k,q:g[k].q,z:[...g[k].z].join(', '),...T[k]}))}
 function openPlan(){$('plan').hidden=false;$('svgw').innerHTML=planSVG();$('legend').innerHTML=Object.values(ZONES).map(([n,c])=>`<span style="--c:${c}">${n}</span>`).join('');
@@ -532,8 +636,8 @@ function frame(){requestAnimationFrame(frame);const dt=Math.min(clock.getDelta()
   applyCam();drawMini()}
  renderer.render(scene,camera);
  for(let i=0;i<lblEls.length;i++){const el=lblEls[i],p=LABELS[i][1];v3.set(p[0],p[1],-p[2]);const dist=camera.position.distanceTo(v3);v3.project(camera);
-  const vis=showLbl&&v3.z<1&&Math.abs(v3.x)<1.05&&Math.abs(v3.y)<1.05&&(mode==='doll'||dist<38);el.style.display=vis?'':'none';if(vis){el.style.left=(v3.x+1)/2*innerWidth+'px';el.style.top=(1-v3.y)/2*innerHeight+'px'}}}
-const hs=()=>{const m=/^#stop-(\d+)$/.exec(location.hash);return m?Math.min(STOPS.length,Math.max(1,+m[1]))-1:0};
+  const vis=showLbl&&v3.z<1&&Math.abs(v3.x)<1.05&&Math.abs(v3.y)<1.05&&(mode==='doll'||dist<34);el.style.display=vis?'':'none';if(vis){el.style.left=(v3.x+1)/2*innerWidth+'px';el.style.top=(1-v3.y)/2*innerHeight+'px'}}}
+const hs=()=>{const m=/^#stop-(\d+)$/.exec(location.hash);return m?Math.min(STOPS.length,Math.max(1,+m[1]))-1:2};
 const st0=STOPS[hs()];setMode('tour');showStop(hs());if(!st0.doll){Object.assign(S,look(st0.p,st0.l,st0.e||5.3));S.eyeT=S.eye;tween=null}
 addEventListener('hashchange',()=>{stopPlay();showStop(hs())});
 frame();$('load').remove();
